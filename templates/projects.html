@@ -1,6 +1,21 @@
 {% extends "base.html" %} {% block content %}
-<h2 class="cursive-heading">My Projects</h2>
-<div class="three-col">
+<div
+  class="projects-header-row"
+  style="
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  "
+>
+  <h2 class="cursive-heading" style="margin: 0">My Projects</h2>
+  <button type="button" class="btn" id="openAddProjectBtn">
+    + Add Project
+  </button>
+</div>
+
+<div class="three-col" id="projectsGrid">
   <div class="box proj-item">
     <img
       src="{{ url_for('static', filename='images/inventory.png') }}"
@@ -15,7 +30,7 @@
 
   <div class="box proj-item">
     <a
-      href="https://jovihernando.github.io/ITC_Website/home.html"
+      href="https://jovihernando.github.io/ITC_Website/"
       target="_blank"
       rel="noopener noreferrer"
       class="proj-link"
@@ -29,7 +44,7 @@
     <p>A responsive cafe landing page designed using HTML, CSS, and VS Code.</p>
     <p class="proj-url-note">
       <a
-        href="https://jovihernando.github.io/ITC_Website/index.html"
+        href="https://jovihernando.github.io/ITC_Website/"
         target="_blank"
         rel="noopener noreferrer"
         class="proj-open-link"
@@ -68,6 +83,100 @@
   </div>
 </div>
 
+<!-- Add Project Modal -->
+<div class="modal-backdrop" id="addProjectModal" aria-hidden="true">
+  <div class="box modal-card">
+    <div class="modal-top">
+      <h3 class="cursive-heading modal-title">Add New Project</h3>
+      <button
+        type="button"
+        class="close-modal-btn"
+        id="closeAddProjectModal"
+        aria-label="Close modal"
+      >
+        &times;
+      </button>
+    </div>
+
+    <form
+      id="addProjectForm"
+      style="display: flex; flex-direction: column; gap: 12px"
+    >
+      <div>
+        <label for="projectTitleInput"><strong>Title</strong></label>
+        <input
+          type="text"
+          id="projectTitleInput"
+          name="title"
+          placeholder="e.g., Daily Brew Cafe App"
+          required
+          style="
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-top: 4px;
+          "
+        />
+      </div>
+
+      <div>
+        <label for="projectLinkInput"
+          ><strong>GitHub or Photo Link</strong></label
+        >
+        <input
+          type="url"
+          id="projectLinkInput"
+          name="link"
+          placeholder="https://github.com/... or https://.../photo.png"
+          required
+          style="
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-top: 4px;
+          "
+        />
+      </div>
+
+      <div>
+        <label for="projectDescInput"><strong>Description</strong></label>
+        <textarea
+          id="projectDescInput"
+          name="description"
+          rows="3"
+          placeholder="Short description of the project..."
+          required
+          style="
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-top: 4px;
+            resize: vertical;
+          "
+        ></textarea>
+      </div>
+
+      <div
+        style="
+          display: flex;
+          justify-content: flex-end;
+          gap: 8px;
+          margin-top: 6px;
+        "
+      >
+        <button type="button" class="btn" id="cancelAddProjectBtn">
+          Cancel
+        </button>
+        <button type="submit" class="btn">Save Project</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Existing Logo Preview Modal -->
 <div class="modal-backdrop" id="logoModal" aria-hidden="true">
   <div class="box modal-card">
     <div class="modal-top">
@@ -115,31 +224,177 @@
 
 <script>
   (function () {
-    const modal = document.getElementById("logoModal");
-    const closeBtn = document.getElementById("closeLogoModal");
-    const triggers = document.querySelectorAll("[data-logo-preview]");
+    // Logo preview modal logic
+    const logoModal = document.getElementById("logoModal");
+    const closeLogoBtn = document.getElementById("closeLogoModal");
+    const logoTriggers = document.querySelectorAll("[data-logo-preview]");
 
-    if (!modal || !closeBtn) return;
-
-    triggers.forEach((el) => {
-      el.addEventListener("click", function (e) {
-        e.preventDefault();
-        modal.classList.add("open");
-        modal.setAttribute("aria-hidden", "false");
+    if (logoModal && closeLogoBtn) {
+      logoTriggers.forEach((el) => {
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          logoModal.classList.add("open");
+          logoModal.setAttribute("aria-hidden", "false");
+        });
       });
-    });
 
-    closeBtn.addEventListener("click", function () {
-      modal.classList.remove("open");
-      modal.setAttribute("aria-hidden", "true");
-    });
+      closeLogoBtn.addEventListener("click", function () {
+        logoModal.classList.remove("open");
+        logoModal.setAttribute("aria-hidden", "true");
+      });
 
-    modal.addEventListener("click", function (e) {
-      if (e.target === modal) {
-        modal.classList.remove("open");
-        modal.setAttribute("aria-hidden", "true");
+      logoModal.addEventListener("click", function (e) {
+        if (e.target === logoModal) {
+          logoModal.classList.remove("open");
+          logoModal.setAttribute("aria-hidden", "true");
+        }
+      });
+    }
+
+    // Add project modal & localStorage logic
+    const STORAGE_KEY = "custom_portfolio_projects_v1";
+    const grid = document.getElementById("projectsGrid");
+    const addModal = document.getElementById("addProjectModal");
+    const openAddBtn = document.getElementById("openAddProjectBtn");
+    const closeAddBtn = document.getElementById("closeAddProjectModal");
+    const cancelAddBtn = document.getElementById("cancelAddProjectBtn");
+    const addForm = document.getElementById("addProjectForm");
+    const titleInput = document.getElementById("projectTitleInput");
+    const linkInput = document.getElementById("projectLinkInput");
+    const descInput = document.getElementById("projectDescInput");
+
+    function isSafeUrl(url) {
+      try {
+        const parsed = new URL(url);
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+      } catch {
+        return false;
       }
-    });
+    }
+
+    function isImageUrl(url) {
+      return /\.(png|jpe?g|gif|webp|svg|bmp)(\?.*)?$/i.test(url);
+    }
+
+    function openAddModal() {
+      if (!addModal) return;
+      addModal.classList.add("open");
+      addModal.setAttribute("aria-hidden", "false");
+      if (titleInput) titleInput.focus();
+    }
+
+    function closeAddModal() {
+      if (!addModal) return;
+      addModal.classList.remove("open");
+      addModal.setAttribute("aria-hidden", "true");
+      if (addForm) addForm.reset();
+    }
+
+    function renderCustomCard(item) {
+      if (!grid || !isSafeUrl(item.link)) return;
+
+      const card = document.createElement("div");
+      card.className = "box proj-item custom-added-project";
+
+      const titleLink = document.createElement("a");
+      titleLink.href = item.link;
+      titleLink.target = "_blank";
+      titleLink.rel = "noopener noreferrer";
+      titleLink.className = "proj-link";
+
+      if (isImageUrl(item.link)) {
+        const img = document.createElement("img");
+        img.src = item.link;
+        img.alt = item.title;
+        img.style.width = "100%";
+        img.style.maxHeight = "200px";
+        img.style.objectFit = "cover";
+        img.style.borderRadius = "8px";
+        img.style.marginBottom = "10px";
+        titleLink.appendChild(img);
+      }
+
+      const h3 = document.createElement("h3");
+      h3.textContent = item.title;
+      titleLink.appendChild(h3);
+
+      const desc = document.createElement("p");
+      desc.textContent = item.description;
+
+      const actionWrap = document.createElement("p");
+      actionWrap.className = "proj-url-note";
+
+      const openLink = document.createElement("a");
+      openLink.href = item.link;
+      openLink.target = "_blank";
+      openLink.rel = "noopener noreferrer";
+      openLink.className = "proj-open-link";
+      openLink.textContent = isImageUrl(item.link)
+        ? "Open Photo in New Tab →"
+        : "Open Project in New Tab →";
+
+      actionWrap.appendChild(openLink);
+      card.appendChild(titleLink);
+      card.appendChild(desc);
+      card.appendChild(actionWrap);
+      grid.appendChild(card);
+    }
+
+    function loadSavedProjects() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const items = JSON.parse(raw);
+        if (Array.isArray(items)) {
+          items.forEach(renderCustomCard);
+        }
+      } catch {
+        // Ignore storage parse errors
+      }
+    }
+
+    if (openAddBtn) openAddBtn.addEventListener("click", openAddModal);
+    if (closeAddBtn) closeAddBtn.addEventListener("click", closeAddModal);
+    if (cancelAddBtn) cancelAddBtn.addEventListener("click", closeAddModal);
+
+    if (addModal) {
+      addModal.addEventListener("click", function (e) {
+        if (e.target === addModal) closeAddModal();
+      });
+    }
+
+    if (addForm) {
+      addForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const title = titleInput.value.trim();
+        const link = linkInput.value.trim();
+        const description = descInput.value.trim();
+
+        if (!title || !description || !isSafeUrl(link)) {
+          alert(
+            "Pakilagay ang valid na Title, http/https Link, at Description.",
+          );
+          return;
+        }
+
+        const newItem = { title, link, description };
+        renderCustomCard(newItem);
+
+        try {
+          const existing = JSON.parse(
+            localStorage.getItem(STORAGE_KEY) || "[]",
+          );
+          existing.push(newItem);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+        } catch {
+          // Ignore storage quota errors
+        }
+
+        closeAddModal();
+      });
+    }
+
+    loadSavedProjects();
   })();
 </script>
 {% endblock %}
