@@ -2,7 +2,14 @@
 <h2 class="cursive-heading center-text">Contact Me</h2>
 
 <div class="contact-wrap">
-  <div class="contact-pill">
+  <button
+    type="button"
+    class="contact-pill copy-contact-pill"
+    id="copyEmailBtn"
+    data-copy-value="jovihernan23do@gmail.com"
+    data-feedback-target="copyEmailFeedback"
+    aria-label="Copy email address to clipboard"
+  >
     <img
       src="{{ url_for('static', filename='images/email.png') }}"
       alt="Email"
@@ -10,14 +17,13 @@
     />
     <div class="c-details">
       <h3>Email Address</h3>
-      <p>
-        <a href="mailto:jovihernan23do@gmail.com">jovihernan23do@gmail.com</a>
-      </p>
+      <p>jovihernan23do@gmail.com</p>
+      <span class="copy-feedback" id="copyEmailFeedback">Click to copy</span>
     </div>
-  </div>
+  </button>
 
   <a
-    href="https://maps.app.goo.gl/x7YQ6xhpuHYCUi7A9"
+    href="https://maps.app.goo.gl/qbnRKExiKmM24aQn8"
     target="_blank"
     rel="noopener noreferrer"
     class="contact-pill contact-link-pill"
@@ -36,9 +42,10 @@
 
   <button
     type="button"
-    class="contact-pill copy-phone-pill"
+    class="contact-pill copy-contact-pill"
     id="copyPhoneBtn"
-    data-phone="09271172470"
+    data-copy-value="09271172470"
+    data-feedback-target="copyPhoneFeedback"
     aria-label="Copy contact number to clipboard"
   >
     <img
@@ -74,22 +81,21 @@
 
 <script>
   (function () {
-    const copyBtn = document.getElementById("copyPhoneBtn");
-    const feedbackEl = document.getElementById("copyPhoneFeedback");
-    if (!copyBtn) return;
+    const copyButtons = document.querySelectorAll(".copy-contact-pill");
+    const timers = new WeakMap();
 
-    let resetTimer = null;
-
-    function showCopiedState(message) {
+    function showFeedback(feedbackEl, message) {
       if (!feedbackEl) return;
       feedbackEl.textContent = message;
-      clearTimeout(resetTimer);
-      resetTimer = setTimeout(() => {
+      const existingTimer = timers.get(feedbackEl);
+      if (existingTimer) clearTimeout(existingTimer);
+      const nextTimer = setTimeout(() => {
         feedbackEl.textContent = "Click to copy";
       }, 2000);
+      timers.set(feedbackEl, nextTimer);
     }
 
-    function fallbackCopy(text) {
+    function fallbackCopy(text, feedbackEl) {
       const tempInput = document.createElement("textarea");
       tempInput.value = text;
       tempInput.setAttribute("readonly", "");
@@ -99,23 +105,29 @@
       tempInput.select();
       try {
         document.execCommand("copy");
-        showCopiedState("Copied to clipboard!");
+        showFeedback(feedbackEl, "Copied to clipboard!");
       } catch {
-        showCopiedState("Copy failed");
+        showFeedback(feedbackEl, "Copy failed");
       }
       document.body.removeChild(tempInput);
     }
 
-    copyBtn.addEventListener("click", function () {
-      const phoneNumber = copyBtn.getAttribute("data-phone") || "09271172470";
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard
-          .writeText(phoneNumber)
-          .then(() => showCopiedState("Copied to clipboard!"))
-          .catch(() => fallbackCopy(phoneNumber));
-      } else {
-        fallbackCopy(phoneNumber);
-      }
+    copyButtons.forEach((btn) => {
+      btn.addEventListener("click", function () {
+        const valueToCopy = btn.getAttribute("data-copy-value") || "";
+        const targetId = btn.getAttribute("data-feedback-target");
+        const feedbackEl = targetId ? document.getElementById(targetId) : null;
+        if (!valueToCopy) return;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(valueToCopy)
+            .then(() => showFeedback(feedbackEl, "Copied to clipboard!"))
+            .catch(() => fallbackCopy(valueToCopy, feedbackEl));
+        } else {
+          fallbackCopy(valueToCopy, feedbackEl);
+        }
+      });
     });
   })();
 </script>

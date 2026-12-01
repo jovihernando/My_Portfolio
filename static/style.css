@@ -450,7 +450,7 @@ body {
 }
 
 .contact-link-pill,
-.copy-phone-pill {
+.copy-contact-pill {
   text-decoration: none;
   color: inherit;
   border: none;
@@ -464,7 +464,7 @@ body {
 }
 
 .contact-link-pill:hover,
-.copy-phone-pill:hover {
+.copy-contact-pill:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
 }
