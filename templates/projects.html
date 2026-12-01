@@ -14,23 +14,83 @@
   </div>
 
   <div class="box proj-item">
-    <img
-      src="{{ url_for('static', filename='images/cafe.png') }}"
-      alt="Business Website"
-    />
-    <h3>Business Website</h3>
+    <a
+      href="https://jovihernando.github.io/My_Portfolio/ITC%20WEBSITE/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="proj-link"
+    >
+      <img
+        src="{{ url_for('static', filename='images/cafe.png') }}"
+        alt="Business Website"
+      />
+      <h3>Business Website</h3>
+    </a>
     <p>A responsive cafe landing page designed using HTML, CSS, and VS Code.</p>
+    <p class="proj-url-note">
+      <a
+        href="https://jovihernando.github.io/My_Portfolio/ITC%20WEBSITE/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="proj-open-link"
+        >Open Live Website &rarr;</a
+      >
+    </p>
   </div>
 
   <div class="box proj-item">
-    <img
-      src="{{ url_for('static', filename='images/logo.png') }}"
-      alt="Website's Logo"
-    />
-    <h3>Website’s Logo</h3>
+    <a
+      href="{{ url_for('static', filename='images/logo.png') }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="proj-link"
+      data-logo-preview
+    >
+      <img
+        src="{{ url_for('static', filename='images/logo.png') }}"
+        alt="Website's Logo"
+      />
+      <h3>Website’s Logo</h3>
+    </a>
     <p>
       A custom coffee-themed visual brand emblem designed using Adobe Photoshop.
     </p>
+    <p class="proj-url-note">
+      <a
+        href="{{ url_for('static', filename='images/logo.png') }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="proj-open-link"
+        data-logo-preview
+        >View Full Logo &rarr;</a
+      >
+    </p>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="logoModal" aria-hidden="true">
+  <div class="box modal-card">
+    <div class="modal-top">
+      <h3 class="cursive-heading modal-title">Website’s Logo</h3>
+      <button
+        type="button"
+        class="close-modal-btn"
+        id="closeLogoModal"
+        aria-label="Close preview"
+      >
+        &times;
+      </button>
+    </div>
+    <img
+      src="{{ url_for('static', filename='images/logo.png') }}"
+      alt="Website's Logo Full View"
+      style="
+        width: 100%;
+        max-height: 420px;
+        object-fit: contain;
+        border-radius: 8px;
+      "
+    />
   </div>
 </div>
 
@@ -52,4 +112,34 @@
     </p>
   </div>
 </div>
+
+<script>
+  (function () {
+    const modal = document.getElementById("logoModal");
+    const closeBtn = document.getElementById("closeLogoModal");
+    const triggers = document.querySelectorAll("[data-logo-preview]");
+
+    if (!modal || !closeBtn) return;
+
+    triggers.forEach((el) => {
+      el.addEventListener("click", function (e) {
+        e.preventDefault();
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    closeBtn.addEventListener("click", function () {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    });
+
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+      }
+    });
+  })();
+</script>
 {% endblock %}
