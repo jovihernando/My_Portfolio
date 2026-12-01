@@ -1,16 +1,7 @@
 {% extends "base.html" %} {% block content %}
-<div
-  class="projects-header-row"
-  style="
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-  "
->
-  <h2 class="cursive-heading" style="margin: 0">My Projects</h2>
-  <button type="button" class="btn" id="openAddProjectBtn">
+<div class="projects-header">
+  <h2 class="cursive-heading">My Projects</h2>
+  <button type="button" class="main-btn" id="openAddProjectBtn">
     + Add Project
   </button>
 </div>
@@ -98,85 +89,51 @@
       </button>
     </div>
 
-    <form
-      id="addProjectForm"
-      style="display: flex; flex-direction: column; gap: 12px"
-    >
-      <div>
-        <label for="projectTitleInput"><strong>Title</strong></label>
+    <form id="addProjectForm">
+      <div class="form-group">
+        <label for="projectTitleInput">Title</label>
         <input
           type="text"
           id="projectTitleInput"
           name="title"
           placeholder="e.g., Daily Brew Cafe App"
           required
-          style="
-            width: 100%;
-            padding: 8px 10px;
-            border-radius: 6px;
-            border: 1px solid #ccc;
-            margin-top: 4px;
-          "
         />
       </div>
 
-      <div>
-        <label for="projectLinkInput"
-          ><strong>GitHub or Photo Link</strong></label
-        >
+      <div class="form-group">
+        <label for="projectLinkInput">GitHub or Photo Link</label>
         <input
           type="url"
           id="projectLinkInput"
           name="link"
           placeholder="https://github.com/... or https://.../photo.png"
           required
-          style="
-            width: 100%;
-            padding: 8px 10px;
-            border-radius: 6px;
-            border: 1px solid #ccc;
-            margin-top: 4px;
-          "
         />
       </div>
 
-      <div>
-        <label for="projectDescInput"><strong>Description</strong></label>
+      <div class="form-group">
+        <label for="projectDescInput">Description</label>
         <textarea
           id="projectDescInput"
           name="description"
           rows="3"
           placeholder="Short description of the project..."
           required
-          style="
-            width: 100%;
-            padding: 8px 10px;
-            border-radius: 6px;
-            border: 1px solid #ccc;
-            margin-top: 4px;
-            resize: vertical;
-          "
         ></textarea>
       </div>
 
-      <div
-        style="
-          display: flex;
-          justify-content: flex-end;
-          gap: 8px;
-          margin-top: 6px;
-        "
-      >
-        <button type="button" class="btn" id="cancelAddProjectBtn">
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" id="cancelAddProjectBtn">
           Cancel
         </button>
-        <button type="submit" class="btn">Save Project</button>
+        <button type="submit" class="main-btn">Save Project</button>
       </div>
     </form>
   </div>
 </div>
 
-<!-- Existing Logo Preview Modal -->
+<!-- Logo Preview Modal -->
 <div class="modal-backdrop" id="logoModal" aria-hidden="true">
   <div class="box modal-card">
     <div class="modal-top">
@@ -224,7 +181,6 @@
 
 <script>
   (function () {
-    // Logo preview modal logic
     const logoModal = document.getElementById("logoModal");
     const closeLogoBtn = document.getElementById("closeLogoModal");
     const logoTriggers = document.querySelectorAll("[data-logo-preview]");
@@ -251,7 +207,6 @@
       });
     }
 
-    // Add project modal & localStorage logic
     const STORAGE_KEY = "custom_portfolio_projects_v1";
     const grid = document.getElementById("projectsGrid");
     const addModal = document.getElementById("addProjectModal");
@@ -306,11 +261,6 @@
         const img = document.createElement("img");
         img.src = item.link;
         img.alt = item.title;
-        img.style.width = "100%";
-        img.style.maxHeight = "200px";
-        img.style.objectFit = "cover";
-        img.style.borderRadius = "8px";
-        img.style.marginBottom = "10px";
         titleLink.appendChild(img);
       }
 
