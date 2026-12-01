@@ -1,0 +1,22 @@
+{% extends "base.html" %} {% block content %}
+<section class="intro-sec">
+  <div class="left-pic">
+    <img
+      src="{{ url_for('static', filename='images/profile.png') }}"
+      alt="Jovi Hernando"
+      class="my-photo"
+    />
+  </div>
+  <div class="right-intro">
+    <p class="hi-text">Hello!</p>
+    <h1>JOVI HERNANDO</h1>
+    <p class="bio-sub">
+      I'm Jovi. BSIT Student at FEU Cavite. Welcome to my personal blog
+    </p>
+    <div class="btn-group">
+      <a href="{{ url_for('about') }}" class="main-btn">ABOUT ME</a>
+      <a href="{{ url_for('skills') }}" class="main-btn">SKILLS</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

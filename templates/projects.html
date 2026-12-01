@@ -1,0 +1,55 @@
+{% extends "base.html" %} {% block content %}
+<h2 class="cursive-heading">My Projects</h2>
+<div class="three-col">
+  <div class="box proj-item">
+    <img
+      src="{{ url_for('static', filename='images/inventory.png') }}"
+      alt="Business Inventory Database Website"
+    />
+    <h3>Business Inventory Database Website</h3>
+    <p>
+      A full-stack stock management web app built with PHP, MySQL, XAMPP, and VS
+      Code.
+    </p>
+  </div>
+
+  <div class="box proj-item">
+    <img
+      src="{{ url_for('static', filename='images/cafe.png') }}"
+      alt="Business Website"
+    />
+    <h3>Business Website</h3>
+    <p>A responsive cafe landing page designed using HTML, CSS, and VS Code.</p>
+  </div>
+
+  <div class="box proj-item">
+    <img
+      src="{{ url_for('static', filename='images/logo.png') }}"
+      alt="Website's Logo"
+    />
+    <h3>Website’s Logo</h3>
+    <p>
+      A custom coffee-themed visual brand emblem designed using Adobe Photoshop.
+    </p>
+  </div>
+</div>
+
+<h2 class="cursive-heading center-text">My Achievements</h2>
+<div class="two-col">
+  <div class="box">
+    <h3>TESDA National Certificate III (NC III)</h3>
+    <p>
+      Official national certification in Visual Graphic Design verifying core
+      UI/UX and graphic design competencies issued by TESDA.
+    </p>
+  </div>
+
+  <div class="box">
+    <h3>Tech Webinar Certificate</h3>
+    <p>
+      Webinar certificate on game development tools and engines earned from
+      Xinyx Design.
+    </p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %} {% block content %}
+<div class="contact-wrap">
+  <div class="contact-pill">
+    <img
+      src="{{ url_for('static', filename='images/email.png') }}"
+      alt="Email Icon"
+      class="c-icon"
+    />
+    <div class="c-details">
+      <h3>Email Address</h3>
+      <p>
+        <a href="mailto:jovihernan23do@gmail.com">jovihernan23do@gmail.com</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="contact-pill">
+    <img
+      src="{{ url_for('static', filename='images/home.png') }}"
+      alt="Home Icon"
+      class="c-icon"
+    />
+    <div class="c-details">
+      <h3>Home Address</h3>
+      <p>135 Simeon Vida St. Panungyan, Mendez, Cavite</p>
+    </div>
+  </div>
+
+  <div class="contact-pill">
+    <img
+      src="{{ url_for('static', filename='images/phone.png') }}"
+      alt="Phone Icon"
+      class="c-icon"
+    />
+    <div class="c-details">
+      <h3>Contact Number</h3>
+      <p>09271172470</p>
+    </div>
+  </div>
+
+  <div class="contact-pill">
+    <img
+      src="{{ url_for('static', filename='images/github.png') }}"
+      alt="GitHub Icon"
+      class="c-icon"
+    />
+    <div class="c-details">
+      <h3>GitHub Account</h3>
+      <p>Jovi Hernando</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
