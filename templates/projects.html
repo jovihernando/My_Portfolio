@@ -8,14 +8,32 @@
 
 <div class="three-col" id="projectsGrid">
   <div class="box proj-item">
-    <img
-      src="{{ url_for('static', filename='images/inventory.png') }}"
-      alt="Business Inventory Database Website"
-    />
-    <h3>Business Inventory Database Website</h3>
+    <a
+      href="{{ url_for('static', filename='images/inventory.png') }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="proj-link"
+      data-preview-modal="inventoryModal"
+    >
+      <img
+        src="{{ url_for('static', filename='images/inventory.png') }}"
+        alt="Business Inventory Database Website"
+      />
+      <h3>Business Inventory Database Website</h3>
+    </a>
     <p>
       A full-stack stock management web app built with PHP, MySQL, XAMPP, and VS
       Code.
+    </p>
+    <p class="proj-url-note">
+      <a
+        href="{{ url_for('static', filename='images/inventory.png') }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="proj-open-link"
+        data-preview-modal="inventoryModal"
+        >View Full Preview &rarr;</a
+      >
     </p>
   </div>
 
@@ -133,6 +151,35 @@
   </div>
 </div>
 
+<!-- Inventory Preview Modal -->
+<div class="modal-backdrop" id="inventoryModal" aria-hidden="true">
+  <div class="box modal-card">
+    <div class="modal-top">
+      <h3 class="cursive-heading modal-title">
+        Business Inventory Database Website
+      </h3>
+      <button
+        type="button"
+        class="close-modal-btn"
+        data-close-modal="inventoryModal"
+        aria-label="Close preview"
+      >
+        &times;
+      </button>
+    </div>
+    <img
+      src="{{ url_for('static', filename='images/inventory.png') }}"
+      alt="Business Inventory Database Website Full View"
+      style="
+        width: 100%;
+        max-height: 420px;
+        object-fit: contain;
+        border-radius: 8px;
+      "
+    />
+  </div>
+</div>
+
 <!-- Logo Preview Modal -->
 <div class="modal-backdrop" id="logoModal" aria-hidden="true">
   <div class="box modal-card">
@@ -181,31 +228,54 @@
 
 <script>
   (function () {
-    const logoModal = document.getElementById("logoModal");
+    const previewTriggers = document.querySelectorAll(
+      "[data-preview-modal], [data-logo-preview]",
+    );
+    const closePreviewBtns = document.querySelectorAll("[data-close-modal]");
+
+    function openPreviewModal(modal) {
+      if (!modal) return;
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closePreviewModal(modal) {
+      if (!modal) return;
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    previewTriggers.forEach((el) => {
+      el.addEventListener("click", function (e) {
+        e.preventDefault();
+        const targetId = el.getAttribute("data-preview-modal") || "logoModal";
+        openPreviewModal(document.getElementById(targetId));
+      });
+    });
+
+    closePreviewBtns.forEach((btn) => {
+      btn.addEventListener("click", function () {
+        const targetId = btn.getAttribute("data-close-modal");
+        closePreviewModal(document.getElementById(targetId));
+      });
+    });
+
     const closeLogoBtn = document.getElementById("closeLogoModal");
-    const logoTriggers = document.querySelectorAll("[data-logo-preview]");
-
-    if (logoModal && closeLogoBtn) {
-      logoTriggers.forEach((el) => {
-        el.addEventListener("click", function (e) {
-          e.preventDefault();
-          logoModal.classList.add("open");
-          logoModal.setAttribute("aria-hidden", "false");
-        });
-      });
-
+    const logoModal = document.getElementById("logoModal");
+    if (closeLogoBtn && logoModal) {
       closeLogoBtn.addEventListener("click", function () {
-        logoModal.classList.remove("open");
-        logoModal.setAttribute("aria-hidden", "true");
-      });
-
-      logoModal.addEventListener("click", function (e) {
-        if (e.target === logoModal) {
-          logoModal.classList.remove("open");
-          logoModal.setAttribute("aria-hidden", "true");
-        }
+        closePreviewModal(logoModal);
       });
     }
+
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      if (backdrop.id === "addProjectModal") return;
+      backdrop.addEventListener("click", function (e) {
+        if (e.target === backdrop) {
+          closePreviewModal(backdrop);
+        }
+      });
+    });
 
     const STORAGE_KEY = "custom_portfolio_projects_v1";
     const grid = document.getElementById("projectsGrid");
@@ -356,7 +426,7 @@
 
         if (!title || !description || !isSafeUrl(link)) {
           alert(
-            "Pakilagay ang valid na Title, http/https Link, at Description.",
+            "Please enter a valid Title, http/https Link, and Description.",
           );
           return;
         }
