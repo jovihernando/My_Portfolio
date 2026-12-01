@@ -1,248 +1,69 @@
-{% extends "base.html" %} {% block content %}
-<div class="projects-header">
-  <h2 class="cursive-heading">My Projects</h2>
-  <button type="button" id="open-add-project" class="main-btn">
-    + ADD PROJECT
-  </button>
-</div>
-
-<div class="three-col" id="projects-grid">
-  <div class="box proj-item">
-    <img
-      src="{{ url_for('static', filename='images/inventory.png') }}"
-      alt="Business Inventory Database Website"
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jovi Hernando | Portfolio</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
     />
-    <h3>Business Inventory Database Website</h3>
-    <p>
-      A full-stack stock management web app built with PHP, MySQL, XAMPP, and VS
-      Code.
-    </p>
-  </div>
+  </head>
+  <body>
+    <div class="shape1"></div>
+    <div class="shape2"></div>
+    <div class="shape3"></div>
 
-  <div class="box proj-item">
-    <img
-      src="{{ url_for('static', filename='images/cafe.png') }}"
-      alt="Business Website"
-    />
-    <h3>Business Website</h3>
-    <p>A responsive cafe landing page designed using HTML, CSS, and VS Code.</p>
-  </div>
-
-  <div class="box proj-item">
-    <img
-      src="{{ url_for('static', filename='images/logo.png') }}"
-      alt="Website's Logo"
-    />
-    <h3>Website’s Logo</h3>
-    <p>
-      A custom coffee-themed visual brand emblem designed using Adobe Photoshop.
-    </p>
-  </div>
-</div>
-
-<div id="add-project-modal" class="modal-backdrop" aria-hidden="true">
-  <div class="box modal-card">
-    <div class="modal-top">
-      <h3 class="cursive-heading modal-title">Add New Project</h3>
-      <button
-        type="button"
-        id="close-add-project"
-        class="close-modal-btn"
-        aria-label="Close"
-      >
-        &times;
-      </button>
-    </div>
-
-    <form id="add-project-form">
-      <div class="form-group">
-        <label for="proj-title">Project Title</label>
-        <input
-          type="text"
-          id="proj-title"
-          name="title"
-          placeholder="e.g., Daily Brew Cafe App"
-          required
-        />
-      </div>
-
-      <div class="form-group">
-        <label for="proj-link"
-          >GitHub Link or Photo URL (opens in new tab)</label
+    <header class="top-nav">
+      <a href="{{ url_for('home') }}" class="logo-text">JOVI HERNANDO</a>
+      <nav class="menu">
+        <a
+          href="{{ url_for('home') }}"
+          class="{{ 'active' if page == 'home' else '' }}"
+          >Home</a
         >
-        <input
-          type="url"
-          id="proj-link"
-          name="link"
-          placeholder="https://github.com/username/repo or https://.../photo.png"
-          required
-        />
-      </div>
+        <a
+          href="{{ url_for('about') }}"
+          class="{{ 'active' if page == 'about' else '' }}"
+          >About me</a
+        >
+        <a
+          href="{{ url_for('skills') }}"
+          class="{{ 'active' if page == 'skills' else '' }}"
+          >Skills</a
+        >
+        <a
+          href="{{ url_for('projects') }}"
+          class="{{ 'active' if page == 'projects' else '' }}"
+          >Projects and Achievements</a
+        >
+        <a
+          href="{{ url_for('contact') }}"
+          class="{{ 'active' if page == 'contact' else '' }}"
+          >Contacts</a
+        >
+      </nav>
+    </header>
 
-      <div class="form-group">
-        <label for="proj-desc">Description</label>
-        <textarea
-          id="proj-desc"
-          name="description"
-          rows="3"
-          placeholder="Short description of the project..."
-          required
-        ></textarea>
-      </div>
+    <main class="main-wrap">{% block content %}{% endblock %}</main>
 
-      <div class="modal-actions">
-        <button type="button" id="cancel-add-project" class="secondary-btn">
-          Cancel
-        </button>
-        <button type="submit" class="main-btn">Save Project</button>
-      </div>
-    </form>
-  </div>
-</div>
+    <script>
+      const links = document.querySelectorAll(".menu a");
+      for (let i = 0; i < links.length; i++) {
+        links[i].addEventListener("click", function (e) {
+          if (this.href && this.href.indexOf(window.location.origin) === 0) {
+            e.preventDefault();
+            const nextPage = this.href;
 
-<h2 class="cursive-heading center-text">My Achievements</h2>
-<div class="two-col">
-  <div class="box">
-    <h3>TESDA National Certificate III (NC III)</h3>
-    <p>
-      Official national certification in Visual Graphic Design verifying core
-      UI/UX and graphic design competencies issued by TESDA.
-    </p>
-  </div>
+            document.body.style.transition = "opacity 0.25s ease";
+            document.body.style.opacity = "0";
 
-  <div class="box">
-    <h3>Tech Webinar Certificate</h3>
-    <p>
-      Webinar certificate on game development tools and engines earned from
-      Xinyx Design.
-    </p>
-  </div>
-</div>
-
-<script>
-  (function () {
-    const STORAGE_KEY = "portfolio_custom_projects_v1";
-    const grid = document.getElementById("projects-grid");
-    const modal = document.getElementById("add-project-modal");
-    const openBtn = document.getElementById("open-add-project");
-    const closeBtn = document.getElementById("close-add-project");
-    const cancelBtn = document.getElementById("cancel-add-project");
-    const form = document.getElementById("add-project-form");
-
-    function isImageUrl(url) {
-      return /\.(png|jpe?g|gif|webp|svg)(\?.*)?$/i.test(url);
-    }
-
-    function openModal() {
-      modal.classList.add("open");
-      modal.setAttribute("aria-hidden", "false");
-      document.getElementById("proj-title").focus();
-    }
-
-    function closeModal() {
-      modal.classList.remove("open");
-      modal.setAttribute("aria-hidden", "true");
-      form.reset();
-    }
-
-    function createProjectCard(proj) {
-      const card = document.createElement("div");
-      card.className = "box proj-item";
-
-      const safeUrl = /^https?:\/\//i.test(proj.link.trim())
-        ? proj.link.trim()
-        : "#";
-
-      if (isImageUrl(safeUrl)) {
-        const imgLink = document.createElement("a");
-        imgLink.href = safeUrl;
-        imgLink.target = "_blank";
-        imgLink.rel = "noopener noreferrer";
-
-        const img = document.createElement("img");
-        img.src = safeUrl;
-        img.alt = proj.title;
-
-        imgLink.appendChild(img);
-        card.appendChild(imgLink);
-      }
-
-      const heading = document.createElement("h3");
-      const titleLink = document.createElement("a");
-      titleLink.href = safeUrl;
-      titleLink.target = "_blank";
-      titleLink.rel = "noopener noreferrer";
-      titleLink.className = "proj-link";
-      titleLink.textContent = proj.title;
-      heading.appendChild(titleLink);
-
-      const desc = document.createElement("p");
-      desc.textContent = proj.description;
-
-      const linkRow = document.createElement("p");
-      linkRow.className = "proj-url-note";
-      const anchor = document.createElement("a");
-      anchor.href = safeUrl;
-      anchor.target = "_blank";
-      anchor.rel = "noopener noreferrer";
-      anchor.className = "proj-open-link";
-      anchor.textContent = isImageUrl(safeUrl)
-        ? "Open Photo in New Tab ↗"
-        : "Open Link in New Tab ↗";
-      linkRow.appendChild(anchor);
-
-      card.appendChild(heading);
-      card.appendChild(desc);
-      card.appendChild(linkRow);
-      return card;
-    }
-
-    function loadSavedProjects() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-        saved.forEach(function (proj) {
-          grid.appendChild(createProjectCard(proj));
+            setTimeout(function () {
+              window.location.href = nextPage;
+            }, 250);
+          }
         });
-      } catch (err) {
-        console.error("Failed to load saved projects:", err);
       }
-    }
-
-    openBtn.addEventListener("click", openModal);
-    closeBtn.addEventListener("click", closeModal);
-    cancelBtn.addEventListener("click", closeModal);
-
-    modal.addEventListener("click", function (e) {
-      if (e.target === modal) {
-        closeModal();
-      }
-    });
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-
-      const newProj = {
-        title: document.getElementById("proj-title").value.trim(),
-        link: document.getElementById("proj-link").value.trim(),
-        description: document.getElementById("proj-desc").value.trim(),
-      };
-
-      if (!newProj.title || !newProj.link || !newProj.description) return;
-
-      grid.appendChild(createProjectCard(newProj));
-
-      try {
-        const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-        current.push(newProj);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
-      } catch (err) {
-        console.error("Failed to save project:", err);
-      }
-
-      closeModal();
-    });
-
-    loadSavedProjects();
-  })();
-</script>
-{% endblock %}
+    </script>
+  </body>
+</html>
