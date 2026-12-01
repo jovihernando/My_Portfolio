@@ -1,6 +1,6 @@
 # Jovi B. Hernando Portfolio
 
-_Live website:_ [View my portfolio](https://my-portfolio-zyoc.onrender.com)
+_Live website:_ [View my portfolio](https://my-portfolio-6ldg.onrender.com/)
 
 ## About
 
@@ -22,11 +22,11 @@ My portfolio presents my work in web development, database applications, and vis
 
 ## Featured Projects
 
-| Project                             | Purpose                                                                           | Tools                                 | My Contribution                                                                         | Evidence                                                    |
-| ----------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------- | --------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| Business Inventory Database Website | Manage stock items, add inventory records, and view database entries              | PHP, MySQL, XAMPP, HTML, CSS, VS Code | Designed and developed the inventory interface, form handling, and database integration | [View on Portfolio](https://my-portfolio-zyoc.onrender.com) |
-| Business Website                    | Present a responsive cafe landing page ("Where Every Day Feels Like Coffee Day.") | HTML, CSS, VS Code                    | Created the page layout, navigation bar, and responsive visual styling                  | [View on Portfolio](https://my-portfolio-zyoc.onrender.com) |
-| Website's Logo (Daily Brew)         | Create a custom coffee-themed brand emblem for Daily Brew                         | Adobe Photoshop                       | Designed the logo concept, typography, and visual styling                               | [View on Portfolio](https://my-portfolio-zyoc.onrender.com) |
+| Project                             | Purpose                                                                           | Tools                                 | My Contribution                                                                         | Evidence                                                     |
+| ----------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Business Inventory Database Website | Manage stock items, add inventory records, and view database entries              | PHP, MySQL, XAMPP, HTML, CSS, VS Code | Designed and developed the inventory interface, form handling, and database integration | [View on Portfolio](https://my-portfolio-6ldg.onrender.com/) |
+| Business Website                    | Present a responsive cafe landing page ("Where Every Day Feels Like Coffee Day.") | HTML, CSS, VS Code                    | Created the page layout, navigation bar, and responsive visual styling                  | [View on Portfolio](https://my-portfolio-6ldg.onrender.com/) |
+| Website's Logo (Daily Brew)         | Create a custom coffee-themed brand emblem for Daily Brew                         | Adobe Photoshop                       | Designed the logo concept, typography, and visual styling                               | [View on Portfolio](https://my-portfolio-6ldg.onrender.com/) |
 
 ## Screenshot
 
@@ -68,4 +68,4 @@ http://127.0.0.1:5000
 
 - GitHub Profile: https://github.com/jovihernando
 - Email: jovihernan23do@gmail.com
-- Portfolio Website: https://my-portfolio-zyoc.onrender.com
+- Portfolio Website: https://my-portfolio-6ldg.onrender.com/
