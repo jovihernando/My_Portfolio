@@ -449,6 +449,34 @@ body {
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
 }
 
+.contact-link-pill,
+.copy-phone-pill {
+  text-decoration: none;
+  color: inherit;
+  border: none;
+  font-family: "Poppins", sans-serif;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.contact-link-pill:hover,
+.copy-phone-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+}
+
+.copy-feedback {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0b8c7b;
+}
+
 .c-icon {
   width: 45px;
   height: 45px;

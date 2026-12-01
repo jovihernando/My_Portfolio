@@ -1,9 +1,11 @@
 {% extends "base.html" %} {% block content %}
+<h2 class="cursive-heading center-text">Contact Me</h2>
+
 <div class="contact-wrap">
   <div class="contact-pill">
     <img
       src="{{ url_for('static', filename='images/email.png') }}"
-      alt="Email Icon"
+      alt="Email"
       class="c-icon"
     />
     <div class="c-details">
@@ -14,40 +16,107 @@
     </div>
   </div>
 
-  <div class="contact-pill">
+  <a
+    href="https://maps.app.goo.gl/x7YQ6xhpuHYCUi7A9"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="contact-pill contact-link-pill"
+    aria-label="Open Home Address in Google Maps"
+  >
     <img
       src="{{ url_for('static', filename='images/home.png') }}"
-      alt="Home Icon"
+      alt="Home Address"
       class="c-icon"
     />
     <div class="c-details">
       <h3>Home Address</h3>
       <p>135 Simeon Vida St. Panungyan, Mendez, Cavite</p>
     </div>
-  </div>
+  </a>
 
-  <div class="contact-pill">
+  <button
+    type="button"
+    class="contact-pill copy-phone-pill"
+    id="copyPhoneBtn"
+    data-phone="09271172470"
+    aria-label="Copy contact number to clipboard"
+  >
     <img
       src="{{ url_for('static', filename='images/phone.png') }}"
-      alt="Phone Icon"
+      alt="Contact Number"
       class="c-icon"
     />
     <div class="c-details">
       <h3>Contact Number</h3>
-      <p>09271172470</p>
+      <p id="phoneDisplayText">09271172470</p>
+      <span class="copy-feedback" id="copyPhoneFeedback">Click to copy</span>
     </div>
-  </div>
+  </button>
 
-  <div class="contact-pill">
+  <a
+    href="https://github.com/jovihernando"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="contact-pill contact-link-pill"
+    aria-label="Open GitHub profile"
+  >
     <img
       src="{{ url_for('static', filename='images/github.png') }}"
-      alt="GitHub Icon"
+      alt="GitHub Account"
       class="c-icon"
     />
     <div class="c-details">
       <h3>GitHub Account</h3>
       <p>Jovi Hernando</p>
     </div>
-  </div>
+  </a>
 </div>
+
+<script>
+  (function () {
+    const copyBtn = document.getElementById("copyPhoneBtn");
+    const feedbackEl = document.getElementById("copyPhoneFeedback");
+    if (!copyBtn) return;
+
+    let resetTimer = null;
+
+    function showCopiedState(message) {
+      if (!feedbackEl) return;
+      feedbackEl.textContent = message;
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        feedbackEl.textContent = "Click to copy";
+      }, 2000);
+    }
+
+    function fallbackCopy(text) {
+      const tempInput = document.createElement("textarea");
+      tempInput.value = text;
+      tempInput.setAttribute("readonly", "");
+      tempInput.style.position = "fixed";
+      tempInput.style.opacity = "0";
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        showCopiedState("Copied to clipboard!");
+      } catch {
+        showCopiedState("Copy failed");
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    copyBtn.addEventListener("click", function () {
+      const phoneNumber = copyBtn.getAttribute("data-phone") || "09271172470";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(phoneNumber)
+          .then(() => showCopiedState("Copied to clipboard!"))
+          .catch(() => fallbackCopy(phoneNumber));
+      } else {
+        fallbackCopy(phoneNumber);
+      }
+    });
+  })();
+</script>
 {% endblock %}
