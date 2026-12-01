@@ -245,8 +245,34 @@
       if (addForm) addForm.reset();
     }
 
-    function renderCustomCard(item) {
-      if (!grid || !isSafeUrl(item.link)) return;
+    function getSavedProjects() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveProjects(items) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch {
+        // Ignore storage quota errors
+      }
+    }
+
+    function deleteProjectAt(index) {
+      const items = getSavedProjects();
+      if (index < 0 || index >= items.length) return;
+      items.splice(index, 1);
+      saveProjects(items);
+      renderAllCustomCards();
+    }
+
+    function createCustomCard(item, index) {
+      if (!grid || !isSafeUrl(item.link)) return null;
 
       const card = document.createElement("div");
       card.className = "box proj-item custom-added-project";
@@ -283,24 +309,32 @@
         ? "Open Photo in New Tab →"
         : "Open Project in New Tab →";
 
+      const deleteBtn = document.createElement("button");
+      deleteBtn.type = "button";
+      deleteBtn.className = "delete-proj-btn";
+      deleteBtn.textContent = "Delete";
+      deleteBtn.addEventListener("click", function () {
+        deleteProjectAt(index);
+      });
+
       actionWrap.appendChild(openLink);
       card.appendChild(titleLink);
       card.appendChild(desc);
       card.appendChild(actionWrap);
-      grid.appendChild(card);
+      card.appendChild(deleteBtn);
+      return card;
     }
 
-    function loadSavedProjects() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const items = JSON.parse(raw);
-        if (Array.isArray(items)) {
-          items.forEach(renderCustomCard);
-        }
-      } catch {
-        // Ignore storage parse errors
-      }
+    function renderAllCustomCards() {
+      if (!grid) return;
+      grid
+        .querySelectorAll(".custom-added-project")
+        .forEach((el) => el.remove());
+      const items = getSavedProjects();
+      items.forEach((item, idx) => {
+        const card = createCustomCard(item, idx);
+        if (card) grid.appendChild(card);
+      });
     }
 
     if (openAddBtn) openAddBtn.addEventListener("click", openAddModal);
@@ -327,24 +361,15 @@
           return;
         }
 
-        const newItem = { title, link, description };
-        renderCustomCard(newItem);
-
-        try {
-          const existing = JSON.parse(
-            localStorage.getItem(STORAGE_KEY) || "[]",
-          );
-          existing.push(newItem);
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
-        } catch {
-          // Ignore storage quota errors
-        }
-
+        const existing = getSavedProjects();
+        existing.push({ title, link, description });
+        saveProjects(existing);
+        renderAllCustomCards();
         closeAddModal();
       });
     }
 
-    loadSavedProjects();
+    renderAllCustomCards();
   })();
 </script>
 {% endblock %}

@@ -323,6 +323,24 @@ body {
   text-decoration: underline;
 }
 
+.delete-proj-btn {
+  margin-top: 12px;
+  padding: 6px 14px;
+  border-radius: 50px;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.delete-proj-btn:hover {
+  background: #fee2e2;
+}
+
 .modal-backdrop {
   display: none;
   position: fixed;
