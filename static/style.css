@@ -505,6 +505,43 @@ body {
   color: #0b8c7b;
 }
 
+/* admin login, dashboard & flash messages */
+.admin-card {
+  margin-top: 24px;
+}
+
+.admin-divider {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 24px 0;
+}
+
+.admin-list-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.flash-msg {
+  padding: 14px 20px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.flash-error {
+  border-left: 4px solid #b91c1c;
+  color: #991b1b;
+}
+
+.flash-success,
+.flash-info {
+  border-left: 4px solid #0b8c7b;
+  color: #17243b;
+}
+
 /* responsive adjustment pag nag zoom in */
 @media (max-width: 900px) {
   .intro-sec {

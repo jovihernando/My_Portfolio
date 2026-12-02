@@ -1,0 +1,40 @@
+{% extends "base.html" %} {% block content %}
+<div class="box single-box admin-card">
+  <h2 class="cursive-heading center-text">Admin Login</h2>
+  <p class="center-text" style="margin-top: -10px; margin-bottom: 20px">
+    Sign in with your admin credentials to edit pages, add projects, and update
+    portfolio details.
+  </p>
+
+  <form
+    method="POST"
+    action="{{ url_for('admin_login', next=request.args.get('next')) }}"
+  >
+    <div class="form-group">
+      <label for="adminUsername">Username</label>
+      <input
+        type="text"
+        id="adminUsername"
+        name="username"
+        required
+        autocomplete="username"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="adminPassword">Password</label>
+      <input
+        type="password"
+        id="adminPassword"
+        name="password"
+        required
+        autocomplete="current-password"
+      />
+    </div>
+
+    <div class="modal-actions">
+      <button type="submit" class="main-btn">Login</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

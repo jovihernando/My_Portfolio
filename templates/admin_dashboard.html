@@ -1,0 +1,269 @@
+{% extends "base.html" %} {% block content %}
+<div class="projects-header">
+  <h2 class="cursive-heading">Admin Dashboard</h2>
+  <form method="POST" action="{{ url_for('admin_logout') }}">
+    <button type="submit" class="secondary-btn">Logout</button>
+  </form>
+</div>
+
+<!-- Projects Manager -->
+<div class="box space-top">
+  <h3>Add Project</h3>
+  <form method="POST" action="{{ url_for('add_project') }}">
+    <div class="two-col">
+      <div class="form-group">
+        <label for="projTitle">Project Title</label>
+        <input type="text" id="projTitle" name="title" required />
+      </div>
+      <div class="form-group">
+        <label for="projLink"
+          >Project / Live Link (optional, https://...)</label
+        >
+        <input type="url" id="projLink" name="link" placeholder="https://..." />
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="projImage">Image Path or Direct Image URL (optional)</label>
+      <input
+        type="text"
+        id="projImage"
+        name="image"
+        placeholder="images/cafe.png or https://raw.githubusercontent.com/.../img.png"
+      />
+    </div>
+    <div class="form-group">
+      <label for="projDesc">Description</label>
+      <textarea id="projDesc" name="description" rows="3" required></textarea>
+    </div>
+    <button type="submit" class="main-btn">Add Project</button>
+  </form>
+
+  <hr class="admin-divider" />
+  <h3>Current Projects</h3>
+  {% for proj in projects %}
+  <div class="admin-list-row">
+    <div>
+      <strong>{{ proj.title }}</strong> &mdash;
+      <span>{{ proj.description }}</span>
+    </div>
+    <form
+      method="POST"
+      action="{{ url_for('delete_project', proj_id=proj.id) }}"
+    >
+      <button type="submit" class="delete-proj-btn">Delete</button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Achievements Manager -->
+<div class="box space-top">
+  <h3>Add Achievement</h3>
+  <form method="POST" action="{{ url_for('add_achievement') }}">
+    <div class="form-group">
+      <label for="achTitle">Achievement Title</label>
+      <input type="text" id="achTitle" name="title" required />
+    </div>
+    <div class="form-group">
+      <label for="achDesc">Description</label>
+      <textarea id="achDesc" name="description" rows="2" required></textarea>
+    </div>
+    <button type="submit" class="main-btn">Add Achievement</button>
+  </form>
+
+  <hr class="admin-divider" />
+  <h3>Current Achievements</h3>
+  {% for ach in achievements %}
+  <div class="admin-list-row">
+    <div>
+      <strong>{{ ach.title }}</strong> &mdash;
+      <span>{{ ach.description }}</span>
+    </div>
+    <form
+      method="POST"
+      action="{{ url_for('delete_achievement', index=loop.index0) }}"
+    >
+      <button type="submit" class="delete-proj-btn">Delete</button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Home & About Editors -->
+<div class="two-col space-top">
+  <div class="box">
+    <h3>Home Page Info</h3>
+    <form method="POST" action="{{ url_for('update_home') }}">
+      <div class="form-group">
+        <label for="homeGreeting">Greeting</label>
+        <input
+          type="text"
+          id="homeGreeting"
+          name="greeting"
+          value="{{ home_info.greeting }}"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="homeHeadline">Headline Name</label>
+        <input
+          type="text"
+          id="homeHeadline"
+          name="headline"
+          value="{{ home_info.headline }}"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="homeBio">Bio Subtitle</label>
+        <textarea id="homeBio" name="bio" rows="3" required>
+{{ home_info.bio }}</textarea
+        >
+      </div>
+      <div class="form-group">
+        <label for="homeHighlights">Extra Highlights (one per line)</label>
+        <textarea id="homeHighlights" name="highlights" rows="3">
+{{ home_info.highlights | join('\n') }}</textarea
+        >
+      </div>
+      <button type="submit" class="main-btn">Save Home Info</button>
+    </form>
+  </div>
+
+  <div class="box">
+    <h3>About Page Info</h3>
+    <form method="POST" action="{{ url_for('update_about') }}">
+      <div class="form-group">
+        <label for="aboutBackground">Personal Background</label>
+        <textarea id="aboutBackground" name="background" rows="4" required>
+{{ about_info.background }}</textarea
+        >
+      </div>
+      <div class="form-group">
+        <label for="aboutInterests"
+          >Interests &amp; Aspirations (one per line)</label
+        >
+        <textarea id="aboutInterests" name="interests" rows="4">
+{{ about_info.interests | join('\n') }}</textarea
+        >
+      </div>
+      <div class="form-group">
+        <label for="aboutCollege">College (one per line)</label>
+        <textarea id="aboutCollege" name="college" rows="2">
+{{ about_info.college | join('\n') }}</textarea
+        >
+      </div>
+      <div class="form-group">
+        <label for="aboutHS">High School (one per line)</label>
+        <textarea id="aboutHS" name="high_school" rows="2">
+{{ about_info.high_school | join('\n') }}</textarea
+        >
+      </div>
+      <div class="form-group">
+        <label for="aboutGoals">Goals (one per line)</label>
+        <textarea id="aboutGoals" name="goals" rows="3">
+{{ about_info.goals | join('\n') }}</textarea
+        >
+      </div>
+      <button type="submit" class="main-btn">Save About Info</button>
+    </form>
+  </div>
+</div>
+
+<!-- Skills & Contact Editors -->
+<div class="two-col space-top">
+  <div class="box">
+    <h3>Skills Page Info</h3>
+    <form method="POST" action="{{ url_for('update_skills') }}">
+      <div class="form-group">
+        <label for="skillsTech">Technical Skills (one per line)</label>
+        <textarea id="skillsTech" name="technical" rows="4">
+{{ skills_info.technical | join('\n') }}</textarea
+        >
+      </div>
+      <div class="form-group">
+        <label for="skillsSoft">Soft Skills (one per line)</label>
+        <textarea id="skillsSoft" name="soft" rows="4">
+{{ skills_info.soft | join('\n') }}</textarea
+        >
+      </div>
+      <div class="form-group">
+        <label for="skillsTools"
+          >Languages &amp; Software Knowledge (one per line)</label
+        >
+        <textarea id="skillsTools" name="languages_tools" rows="3">
+{{ skills_info.languages_tools | join('\n') }}</textarea
+        >
+      </div>
+      <button type="submit" class="main-btn">Save Skills Info</button>
+    </form>
+  </div>
+
+  <div class="box">
+    <h3>Contact Page Info</h3>
+    <form method="POST" action="{{ url_for('update_contact') }}">
+      <div class="form-group">
+        <label for="contactEmail">Email Address</label>
+        <input
+          type="email"
+          id="contactEmail"
+          name="email"
+          value="{{ contact_info.email }}"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="contactPhone">Contact Number</label>
+        <input
+          type="text"
+          id="contactPhone"
+          name="phone"
+          value="{{ contact_info.phone }}"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="contactAddress">Home Address</label>
+        <input
+          type="text"
+          id="contactAddress"
+          name="address"
+          value="{{ contact_info.address }}"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="contactMaps">Google Maps Link</label>
+        <input
+          type="url"
+          id="contactMaps"
+          name="maps_url"
+          value="{{ contact_info.maps_url }}"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="contactGhLabel">GitHub Display Name</label>
+        <input
+          type="text"
+          id="contactGhLabel"
+          name="github_label"
+          value="{{ contact_info.github_label }}"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="contactGhUrl">GitHub Profile URL</label>
+        <input
+          type="url"
+          id="contactGhUrl"
+          name="github_url"
+          value="{{ contact_info.github_url }}"
+          required
+        />
+      </div>
+      <button type="submit" class="main-btn">Save Contact Info</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

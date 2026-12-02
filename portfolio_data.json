@@ -1,0 +1,92 @@
+{
+  "home": {
+    "greeting": "Hello!",
+    "headline": "JOVI HERNANDO",
+    "bio": "I'm Jovi. BSIT Student at FEU Cavite. Welcome to my personal blog",
+    "highlights": []
+  },
+  "about": {
+    "background": "I\u2019m a dedicated and practical IT student from Cavite, Philippines, balancing my academic journey with hands-on technical work and creative projects. I approach problem-solving with an analytical, methodical mindset\u2014whether that means debugging code line-by-line, troubleshooting system hardware, or optimizing digital workflows. Outside of tech, I enjoy dynamic creative pursuits like multimedia editing and canvas painting, as well as staying physically active through strength training and sports.",
+    "interests": [
+      "Technical & Software Development: Passionate about software application development, system architecture, database management, and UI/UX design.",
+      "Creative & Multimedia: Video editing, visual graphic design, and artistic projects.",
+      "Fitness & Athletics: Dedicated to structured strength training and competitive sports.",
+      "Career Path: Aiming to excel as a well-rounded IT professional\u2014combining back-end logic, database structures, and intuitive front-end design to build efficient, real-world tech solutions."
+    ],
+    "college": [
+      "FEU Cavite - 2025 - Onwards",
+      "CvSU - 2024-2025"
+    ],
+    "high_school": [
+      "SASM - 2022-2024 SHS (STEM Strand)",
+      "MNM - 2018-2022 JHS"
+    ],
+    "goals": [
+      "Short-Term: Successfully build robust software projects, master core computer science and IT concepts, and maintain high academic performance while managing employment responsibilities.",
+      "Long-Term: Launch an impactful career in the IT industry as a software/systems engineer or developer, continuously expand my technical skillset, and bridge technical systems with creative graphic design."
+    ]
+  },
+  "skills": {
+    "technical": [
+      "Software & Application Development: Desktop application development (Windows Forms), full-stack web development, and object-oriented programming (OOP) principles.",
+      "Database & Data Management: Database design, relational schema structuring, and SQL query writing using MySQL/MariaDB.",
+      "Systems & Networking: Network infrastructure fundamentals, hardware troubleshooting, system POST debugging, and custom PC building.",
+      "UI/UX & Graphic Design: User interface layout, coffee-toned/modern color palette design, and visual graphic composition."
+    ],
+    "soft": [
+      "Methodical Problem-Solving: Systematic, line-by-line code tracing and analytical system troubleshooting.",
+      "Time Management & Adaptability: Proven ability to balance employment responsibilities as a working student alongside academic deadlines.",
+      "Communication & Collaboration: Collaborative project experience across team settings and academic technical presentations.",
+      "Self-Motivation & Independence: Proactive, hands-on learner comfortable independently troubleshooting technical challenges."
+    ],
+    "languages_tools": [
+      "Languages: C#, PHP, Python, SQL, HTML5.",
+      "Design & Multimedia Tools: Adobe Photoshop (NC III Certified), CapCut, and Adobe Animate.",
+      "Developer Tools & IDEs: Visual Studio, VS Code, Git, MySQL Workbench, XAMPP / MariaDB."
+    ]
+  },
+  "projects": [
+    {
+      "id": "inventory-db",
+      "title": "Business Inventory Database Website",
+      "description": "A full-stack stock management web app built with PHP, MySQL, XAMPP, and VS Code.",
+      "link": "",
+      "image": "images/inventory.png",
+      "preview_modal": "inventoryModal"
+    },
+    {
+      "id": "cafe-site",
+      "title": "Business Website",
+      "description": "A responsive cafe landing page designed using HTML, CSS, and VS Code.",
+      "link": "https://jovihernando.github.io/ITC_Website/",
+      "image": "images/cafe.png",
+      "preview_modal": ""
+    },
+    {
+      "id": "daily-brew-logo",
+      "title": "Website\u2019s Logo",
+      "description": "A custom coffee-themed visual brand emblem designed using Adobe Photoshop.",
+      "link": "",
+      "image": "images/logo.png",
+      "preview_modal": "logoModal"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "TESDA National Certificate III (NC III)",
+      "description": "Official national certification in Visual Graphic Design verifying core UI/UX and graphic design competencies issued by TESDA."
+    },
+    {
+      "title": "Tech Webinar Certificate",
+      "description": "Webinar certificate on game development tools and engines earned from Xinyx Design."
+    }
+  ],
+  "contact": {
+    "email": "jovihernan23do@gmail.com",
+    "address": "135 Simeon Vida St. Panungyan, Mendez, Cavite",
+    "maps_url": "https://maps.app.goo.gl/qbnRKExiKmM24aQn8",
+    "phone": "09271172470",
+    "github_label": "Jovi Hernando",
+    "github_url": "https://github.com/jovihernando"
+  }
+}

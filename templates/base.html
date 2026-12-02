@@ -42,10 +42,28 @@
           class="{{ 'active' if page == 'contact' else '' }}"
           >Contacts</a
         >
+        {% if is_admin %}
+        <a
+          href="{{ url_for('admin_page') }}"
+          class="{{ 'active' if page == 'admin' else '' }}"
+          >Admin Panel</a
+        >
+        {% else %}
+        <a
+          href="{{ url_for('admin_page') }}"
+          class="{{ 'active' if page == 'admin' else '' }}"
+          >Log In</a
+        >
+        {% endif %}
       </nav>
     </header>
 
-    <main class="main-wrap">{% block content %}{% endblock %}</main>
+    <main class="main-wrap">
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %} {% for category, message in messages %}
+      <div class="box flash-msg flash-{{ category }}">{{ message }}</div>
+      {% endfor %} {% endif %} {% endwith %} {% block content %}{% endblock %}
+    </main>
 
     <script>
       const links = document.querySelectorAll(".menu a");

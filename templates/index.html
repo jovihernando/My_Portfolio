@@ -8,15 +8,20 @@
     />
   </div>
   <div class="right-intro">
-    <p class="hi-text">Hello!</p>
-    <h1>JOVI HERNANDO</h1>
-    <p class="bio-sub">
-      I'm Jovi. BSIT Student at FEU Cavite. Welcome to my personal blog
-    </p>
+    <p class="hi-text">{{ home_info.greeting }}</p>
+    <h1>{{ home_info.headline }}</h1>
+    <p class="bio-sub">{{ home_info.bio }}</p>
     <div class="btn-group">
       <a href="{{ url_for('about') }}" class="main-btn">ABOUT ME</a>
       <a href="{{ url_for('skills') }}" class="main-btn">SKILLS</a>
     </div>
+    {% if home_info.highlights %}
+    <ul class="space-top">
+      {% for item in home_info.highlights %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
   </div>
 </section>
 {% endblock %}

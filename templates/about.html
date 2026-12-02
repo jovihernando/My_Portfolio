@@ -2,39 +2,18 @@
 <div class="two-col">
   <div class="box">
     <h2 class="cursive-heading">Personal Background</h2>
-    <p>
-      I’m a dedicated and practical IT student from Cavite, Philippines,
-      balancing my academic journey with hands-on technical work and creative
-      projects. I approach problem-solving with an analytical, methodical
-      mindset—whether that means debugging code line-by-line, troubleshooting
-      system hardware, or optimizing digital workflows. Outside of tech, I enjoy
-      dynamic creative pursuits like multimedia editing and canvas painting, as
-      well as staying physically active through strength training and sports.
-    </p>
+    <p>{{ about_info.background }}</p>
   </div>
 
   <div class="box">
     <h2 class="cursive-heading">Interests and Career Aspirations</h2>
     <ul>
-      <li>
-        <strong>Technical &amp; Software Development:</strong> Passionate about
-        software application development, system architecture, database
-        management, and UI/UX design.
-      </li>
-      <li>
-        <strong>Creative &amp; Multimedia:</strong> Video editing, visual
-        graphic design, and artistic projects.
-      </li>
-      <li>
-        <strong>Fitness &amp; Athletics:</strong> Dedicated to structured
-        strength training and competitive sports.
-      </li>
-      <li>
-        <strong>Career Path:</strong> Aiming to excel as a well-rounded IT
-        professional—combining back-end logic, database structures, and
-        intuitive front-end design to build efficient, real-world tech
-        solutions.
-      </li>
+      {% for item in about_info.interests %} {% if ':' in item %} {% set parts =
+      item.split(':', 1) %}
+      <li><strong>{{ parts[0] }}:</strong>{{ parts[1] }}</li>
+      {% else %}
+      <li>{{ item }}</li>
+      {% endif %} {% endfor %}
     </ul>
   </div>
 </div>
@@ -44,30 +23,27 @@
     <h2 class="cursive-heading">Educational Background</h2>
     <p><strong>College</strong></p>
     <ul>
-      <li>FEU Cavite - 2025 - Onwards</li>
-      <li>CvSU - 2024-2025</li>
+      {% for item in about_info.college %}
+      <li>{{ item }}</li>
+      {% endfor %}
     </ul>
     <p class="space-top"><strong>High School</strong></p>
     <ul>
-      <li>SASM - 2022-2024 SHS (STEM Strand)</li>
-      <li>MNM - 2018-2022 JHS</li>
+      {% for item in about_info.high_school %}
+      <li>{{ item }}</li>
+      {% endfor %}
     </ul>
   </div>
 
   <div class="box">
     <h2 class="cursive-heading">Personal &amp; Professional Goals</h2>
     <ul>
-      <li>
-        <strong>Short-Term:</strong> Successfully build robust software
-        projects, master core computer science and IT concepts, and maintain
-        high academic performance while managing employment responsibilities.
-      </li>
-      <li>
-        <strong>Long-Term:</strong> Launch an impactful career in the IT
-        industry as a software/systems engineer or developer, continuously
-        expand my technical skillset, and bridge technical systems with creative
-        graphic design.
-      </li>
+      {% for item in about_info.goals %} {% if ':' in item %} {% set parts =
+      item.split(':', 1) %}
+      <li><strong>{{ parts[0] }}:</strong>{{ parts[1] }}</li>
+      {% else %}
+      <li>{{ item }}</li>
+      {% endif %} {% endfor %}
     </ul>
   </div>
 </div>
