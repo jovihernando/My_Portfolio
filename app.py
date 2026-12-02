@@ -24,7 +24,7 @@ DATA_FILE = BASE_DIR / "portfolio_data.json"
 ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "admin01")
 ADMIN_PASSWORD_HASH = os.environ.get(
     "ADMIN_PASSWORD_HASH",
-    generate_password_hash("admin01"),
+    generate_password_hash("hernando123"),
 )
 
 DEFAULT_DATA = {
