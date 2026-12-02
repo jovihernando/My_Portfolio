@@ -2,13 +2,12 @@
 <h2 class="cursive-heading center-text">Contact Me</h2>
 
 <div class="contact-wrap">
-  <button
-    type="button"
-    class="contact-pill copy-contact-pill"
-    id="copyEmailBtn"
-    data-copy-value="jovihernan23do@gmail.com"
-    data-feedback-target="copyEmailFeedback"
-    aria-label="Copy email address to clipboard"
+  <a
+    href="https://mail.google.com/mail/?view=cm&fs=1&to={{ contact_info.email | urlencode }}"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="contact-pill contact-link-pill"
+    aria-label="Send an email via Gmail"
   >
     <img
       src="{{ url_for('static', filename='images/email.png') }}"
@@ -17,13 +16,13 @@
     />
     <div class="c-details">
       <h3>Email Address</h3>
-      <p>jovihernan23do@gmail.com</p>
-      <span class="copy-feedback" id="copyEmailFeedback">Click to copy</span>
+      <p>{{ contact_info.email }}</p>
+      <span class="copy-feedback">Open in Gmail</span>
     </div>
-  </button>
+  </a>
 
   <a
-    href="https://maps.app.goo.gl/qbnRKExiKmM24aQn8"
+    href="{{ contact_info.maps_url }}"
     target="_blank"
     rel="noopener noreferrer"
     class="contact-pill contact-link-pill"
@@ -36,7 +35,7 @@
     />
     <div class="c-details">
       <h3>Home Address</h3>
-      <p>135 Simeon Vida St. Panungyan, Mendez, Cavite</p>
+      <p>{{ contact_info.address }}</p>
     </div>
   </a>
 
@@ -44,7 +43,7 @@
     type="button"
     class="contact-pill copy-contact-pill"
     id="copyPhoneBtn"
-    data-copy-value="09271172470"
+    data-copy-value="{{ contact_info.phone }}"
     data-feedback-target="copyPhoneFeedback"
     aria-label="Copy contact number to clipboard"
   >
@@ -55,13 +54,13 @@
     />
     <div class="c-details">
       <h3>Contact Number</h3>
-      <p id="phoneDisplayText">09271172470</p>
+      <p id="phoneDisplayText">{{ contact_info.phone }}</p>
       <span class="copy-feedback" id="copyPhoneFeedback">Click to copy</span>
     </div>
   </button>
 
   <a
-    href="https://github.com/jovihernando"
+    href="{{ contact_info.github_url }}"
     target="_blank"
     rel="noopener noreferrer"
     class="contact-pill contact-link-pill"
@@ -74,7 +73,7 @@
     />
     <div class="c-details">
       <h3>GitHub Account</h3>
-      <p>Jovi Hernando</p>
+      <p>{{ contact_info.github_label }}</p>
     </div>
   </a>
 </div>
