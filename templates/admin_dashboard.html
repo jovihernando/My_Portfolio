@@ -27,23 +27,12 @@
       </div>
     </div>
     <div class="form-group">
-      <label for="projImageFile">Upload Project Image (from device)</label>
+      <label for="projImageFile">Upload Project Image</label>
       <input
         type="file"
         id="projImageFile"
         name="image_file"
         accept=".png,.jpg,.jpeg,.webp,.gif,image/*"
-      />
-    </div>
-    <div class="form-group">
-      <label for="projImage"
-        >Or Existing Image Path / URL (optional fallback)</label
-      >
-      <input
-        type="text"
-        id="projImage"
-        name="image"
-        placeholder="images/cafe.png or https://..."
       />
     </div>
     <div class="form-group">
@@ -136,7 +125,7 @@
         >
       </div>
       <div class="form-group">
-        <label for="homeHighlights">Extra Highlights (one per line)</label>
+        <label for="homeHighlights">Extra Highlights</label>
         <textarea id="homeHighlights" name="highlights" rows="3">
 {{ home_info.highlights | join('\n') }}</textarea
         >
@@ -155,27 +144,25 @@
         >
       </div>
       <div class="form-group">
-        <label for="aboutInterests"
-          >Interests &amp; Aspirations (one per line)</label
-        >
+        <label for="aboutInterests">Interests &amp; Aspirations</label>
         <textarea id="aboutInterests" name="interests" rows="4">
 {{ about_info.interests | join('\n') }}</textarea
         >
       </div>
       <div class="form-group">
-        <label for="aboutCollege">College (one per line)</label>
+        <label for="aboutCollege">College</label>
         <textarea id="aboutCollege" name="college" rows="2">
 {{ about_info.college | join('\n') }}</textarea
         >
       </div>
       <div class="form-group">
-        <label for="aboutHS">High School (one per line)</label>
+        <label for="aboutHS">High School</label>
         <textarea id="aboutHS" name="high_school" rows="2">
 {{ about_info.high_school | join('\n') }}</textarea
         >
       </div>
       <div class="form-group">
-        <label for="aboutGoals">Goals (one per line)</label>
+        <label for="aboutGoals">Goals</label>
         <textarea id="aboutGoals" name="goals" rows="3">
 {{ about_info.goals | join('\n') }}</textarea
         >
@@ -191,21 +178,19 @@
     <h3>Skills Page Info</h3>
     <form method="POST" action="{{ url_for('update_skills') }}">
       <div class="form-group">
-        <label for="skillsTech">Technical Skills (one per line)</label>
+        <label for="skillsTech">Technical Skills</label>
         <textarea id="skillsTech" name="technical" rows="4">
 {{ skills_info.technical | join('\n') }}</textarea
         >
       </div>
       <div class="form-group">
-        <label for="skillsSoft">Soft Skills (one per line)</label>
+        <label for="skillsSoft">Soft Skills</label>
         <textarea id="skillsSoft" name="soft" rows="4">
 {{ skills_info.soft | join('\n') }}</textarea
         >
       </div>
       <div class="form-group">
-        <label for="skillsTools"
-          >Languages &amp; Software Knowledge (one per line)</label
-        >
+        <label for="skillsTools">Languages &amp; Software Knowledge</label>
         <textarea id="skillsTools" name="languages_tools" rows="3">
 {{ skills_info.languages_tools | join('\n') }}</textarea
         >

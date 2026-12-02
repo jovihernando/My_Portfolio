@@ -8,37 +8,26 @@
   %} {% set img_src = url_for('static', filename=proj.image) if has_img and
   proj.image.startswith('images/') else proj.image %}
   <div class="box proj-item">
-    {% if proj.link %}
-    <a
-      href="{{ proj.link }}"
-      target="_blank"
-      rel="noopener noreferrer"
+    {% if has_img %}
+    <button
+      type="button"
       class="proj-link"
+      data-image-preview="{{ img_src }}"
+      data-image-title="{{ proj.title }}"
+      style="
+        background: none;
+        border: none;
+        padding: 0;
+        width: 100%;
+        text-align: left;
+        cursor: pointer;
+      "
     >
-      {% if has_img %}
       <img src="{{ img_src }}" alt="{{ proj.title }}" />
-      {% endif %}
-      <h3>{{ proj.title }}</h3>
-    </a>
-    {% elif proj.preview_modal %}
-    <a
-      href="{{ img_src if has_img else '#' }}"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="proj-link"
-      data-preview-modal="{{ proj.preview_modal }}"
-    >
-      {% if has_img %}
-      <img src="{{ img_src }}" alt="{{ proj.title }}" />
-      {% endif %}
-      <h3>{{ proj.title }}</h3>
-    </a>
-    {% else %} {% if has_img %}
-    <img src="{{ img_src }}" alt="{{ proj.title }}" />
-    {% endif %}
-    <h3>{{ proj.title }}</h3>
+    </button>
     {% endif %}
 
+    <h3>{{ proj.title }}</h3>
     <p>{{ proj.description }}</p>
 
     {% if proj.link %}
@@ -51,41 +40,44 @@
         >Open Live Website &rarr;</a
       >
     </p>
-    {% elif proj.preview_modal %}
-    <p class="proj-url-note">
-      <a
-        href="{{ img_src if has_img else '#' }}"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="proj-open-link"
-        data-preview-modal="{{ proj.preview_modal }}"
-        >View Full Preview &rarr;</a
+    {% endif %} {% if is_admin %}
+    <div class="space-top" style="display: flex; gap: 8px; flex-wrap: wrap">
+      <button
+        type="button"
+        class="secondary-btn open-edit-proj-btn"
+        data-proj-id="{{ proj.id }}"
+        data-proj-title="{{ proj.title }}"
+        data-proj-desc="{{ proj.description }}"
+        data-proj-link="{{ proj.link or '' }}"
       >
-    </p>
+        Edit Project
+      </button>
+    </div>
     {% endif %}
   </div>
   {% endfor %}
 </div>
 
-<!-- Inventory Preview Modal -->
-<div class="modal-backdrop" id="inventoryModal" aria-hidden="true">
+<!-- Project Image Preview Modal -->
+<div class="modal-backdrop" id="projectImageModal" aria-hidden="true">
   <div class="box modal-card">
     <div class="modal-top">
-      <h3 class="cursive-heading modal-title">
-        Business Inventory Database Website
+      <h3 class="cursive-heading modal-title" id="projectImageModalTitle">
+        Project Preview
       </h3>
       <button
         type="button"
         class="close-modal-btn"
-        data-close-modal="inventoryModal"
+        id="closeProjectImageModal"
         aria-label="Close preview"
       >
         &times;
       </button>
     </div>
     <img
-      src="{{ url_for('static', filename='images/inventory.png') }}"
-      alt="Business Inventory Database Website Full View"
+      id="projectImageModalImg"
+      src=""
+      alt="Project Preview"
       style="
         width: 100%;
         max-height: 420px;
@@ -96,32 +88,66 @@
   </div>
 </div>
 
-<!-- Logo Preview Modal -->
-<div class="modal-backdrop" id="logoModal" aria-hidden="true">
+{% if is_admin %}
+<!-- Edit Project Modal -->
+<div class="modal-backdrop" id="editProjectModal" aria-hidden="true">
   <div class="box modal-card">
     <div class="modal-top">
-      <h3 class="cursive-heading modal-title">Website’s Logo</h3>
+      <h3 class="cursive-heading modal-title">Edit Project</h3>
       <button
         type="button"
         class="close-modal-btn"
-        id="closeLogoModal"
-        aria-label="Close preview"
+        id="closeEditProjectModal"
+        aria-label="Close edit modal"
       >
         &times;
       </button>
     </div>
-    <img
-      src="{{ url_for('static', filename='images/logo.png') }}"
-      alt="Website's Logo Full View"
-      style="
-        width: 100%;
-        max-height: 420px;
-        object-fit: contain;
-        border-radius: 8px;
-      "
-    />
+    <form
+      id="editProjectForm"
+      method="POST"
+      action=""
+      enctype="multipart/form-data"
+    >
+      <input type="hidden" name="next" value="projects" />
+      <div class="form-group">
+        <label for="editProjTitle">Project Title</label>
+        <input type="text" id="editProjTitle" name="title" required />
+      </div>
+      <div class="form-group">
+        <label for="editProjLink"
+          >Project / Live Link (optional, https://...)</label
+        >
+        <input
+          type="url"
+          id="editProjLink"
+          name="link"
+          placeholder="https://..."
+        />
+      </div>
+      <div class="form-group">
+        <label for="editProjImageFile">Replace Project Image</label>
+        <input
+          type="file"
+          id="editProjImageFile"
+          name="image_file"
+          accept=".png,.jpg,.jpeg,.webp,.gif,image/*"
+        />
+      </div>
+      <div class="form-group">
+        <label for="editProjDesc">Description</label>
+        <textarea
+          id="editProjDesc"
+          name="description"
+          rows="3"
+          required
+        ></textarea>
+      </div>
+      <button type="submit" class="main-btn">Save Changes</button>
+    </form>
   </div>
 </div>
+{% endif %}
 
 <h2 class="cursive-heading center-text">My Achievements</h2>
 <div class="two-col">
@@ -135,50 +161,75 @@
 
 <script>
   (function () {
-    const previewTriggers = document.querySelectorAll(
-      "[data-preview-modal], [data-logo-preview]",
-    );
-    const closePreviewBtns = document.querySelectorAll("[data-close-modal]");
+    const imgTriggers = document.querySelectorAll("[data-image-preview]");
+    const imgModal = document.getElementById("projectImageModal");
+    const imgModalTitle = document.getElementById("projectImageModalTitle");
+    const imgModalImg = document.getElementById("projectImageModalImg");
+    const closeImgModalBtn = document.getElementById("closeProjectImageModal");
 
-    function openPreviewModal(modal) {
+    function openModal(modal) {
       if (!modal) return;
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
     }
 
-    function closePreviewModal(modal) {
+    function closeModal(modal) {
       if (!modal) return;
       modal.classList.remove("open");
       modal.setAttribute("aria-hidden", "true");
     }
 
-    previewTriggers.forEach((el) => {
-      el.addEventListener("click", function (e) {
-        e.preventDefault();
-        const targetId = el.getAttribute("data-preview-modal") || "logoModal";
-        openPreviewModal(document.getElementById(targetId));
+    imgTriggers.forEach((el) => {
+      el.addEventListener("click", function () {
+        const src = el.getAttribute("data-image-preview");
+        const title = el.getAttribute("data-image-title") || "Project Preview";
+        if (!src) return;
+        imgModalTitle.textContent = title;
+        imgModalImg.src = src;
+        imgModalImg.alt = title;
+        openModal(imgModal);
       });
     });
 
-    closePreviewBtns.forEach((btn) => {
+    if (closeImgModalBtn && imgModal) {
+      closeImgModalBtn.addEventListener("click", function () {
+        closeModal(imgModal);
+      });
+    }
+
+    const editBtns = document.querySelectorAll(".open-edit-proj-btn");
+    const editModal = document.getElementById("editProjectModal");
+    const editForm = document.getElementById("editProjectForm");
+    const closeEditModalBtn = document.getElementById("closeEditProjectModal");
+    const editTitleInput = document.getElementById("editProjTitle");
+    const editLinkInput = document.getElementById("editProjLink");
+    const editDescInput = document.getElementById("editProjDesc");
+    const editFileInput = document.getElementById("editProjImageFile");
+
+    editBtns.forEach((btn) => {
       btn.addEventListener("click", function () {
-        const targetId = btn.getAttribute("data-close-modal");
-        closePreviewModal(document.getElementById(targetId));
+        const projId = btn.getAttribute("data-proj-id");
+        editForm.action = `/admin/projects/${encodeURIComponent(projId)}/edit`;
+        editTitleInput.value = btn.getAttribute("data-proj-title") || "";
+        editLinkInput.value = btn.getAttribute("data-proj-link") || "";
+        editDescInput.value = btn.getAttribute("data-proj-desc") || "";
+        if (editFileInput) {
+          editFileInput.value = "";
+        }
+        openModal(editModal);
       });
     });
 
-    const closeLogoBtn = document.getElementById("closeLogoModal");
-    const logoModal = document.getElementById("logoModal");
-    if (closeLogoBtn && logoModal) {
-      closeLogoBtn.addEventListener("click", function () {
-        closePreviewModal(logoModal);
+    if (closeEditModalBtn && editModal) {
+      closeEditModalBtn.addEventListener("click", function () {
+        closeModal(editModal);
       });
     }
 
     document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
       backdrop.addEventListener("click", function (e) {
         if (e.target === backdrop) {
-          closePreviewModal(backdrop);
+          closeModal(backdrop);
         }
       });
     });

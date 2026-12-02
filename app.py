@@ -173,15 +173,6 @@ def is_safe_http_url(url):
         return False
 
 
-def is_safe_image_ref(ref):
-    if not ref:
-        return False
-    cleaned = ref.strip().replace("\\", "/")
-    if cleaned.startswith("images/") and ".." not in cleaned:
-        return True
-    return is_safe_http_url(cleaned)
-
-
 def save_uploaded_project_image(file_storage):
     if not file_storage or not file_storage.filename:
         return "", None
@@ -390,7 +381,6 @@ def add_project():
     title = request.form.get("title", "").strip()
     description = request.form.get("description", "").strip()
     link = request.form.get("link", "").strip()
-    image_ref = request.form.get("image", "").strip().replace("\\", "/")
 
     if not title or not description:
         flash("Project title and description are required.", "error")
@@ -401,19 +391,10 @@ def add_project():
         return redirect(url_for("admin_page"))
 
     uploaded_file = request.files.get("image_file")
-    if uploaded_file and uploaded_file.filename:
-        image, upload_error = save_uploaded_project_image(uploaded_file)
-        if upload_error:
-            flash(upload_error, "error")
-            return redirect(url_for("admin_page"))
-    else:
-        if image_ref and not is_safe_image_ref(image_ref):
-            flash(
-                "Image must be an uploaded file, an http/https URL, or images/<filename>.",
-                "error",
-            )
-            return redirect(url_for("admin_page"))
-        image = image_ref
+    image, upload_error = save_uploaded_project_image(uploaded_file)
+    if upload_error:
+        flash(upload_error, "error")
+        return redirect(url_for("admin_page"))
 
     data = load_data()
     proj_id = f"proj-{len(data['projects']) + 1}-{os.urandom(3).hex()}"
@@ -430,6 +411,48 @@ def add_project():
     save_data(data)
     flash("New project added.", "success")
     return redirect(url_for("admin_page"))
+
+
+@app.route("/admin/projects/<proj_id>/edit", methods=["POST"])
+@admin_required
+def edit_project(proj_id):
+    title = request.form.get("title", "").strip()
+    description = request.form.get("description", "").strip()
+    link = request.form.get("link", "").strip()
+    redirect_target = request.form.get("next", "projects")
+
+    fallback_url = (
+        url_for("projects") if redirect_target == "projects" else url_for("admin_page")
+    )
+
+    if not title or not description:
+        flash("Project title and description are required.", "error")
+        return redirect(fallback_url)
+
+    if link and not is_safe_http_url(link):
+        flash("Project link must start with http:// or https://.", "error")
+        return redirect(fallback_url)
+
+    data = load_data()
+    target_project = next((p for p in data["projects"] if p.get("id") == proj_id), None)
+    if not target_project:
+        flash("Project not found.", "error")
+        return redirect(fallback_url)
+
+    uploaded_file = request.files.get("image_file")
+    if uploaded_file and uploaded_file.filename:
+        new_image, upload_error = save_uploaded_project_image(uploaded_file)
+        if upload_error:
+            flash(upload_error, "error")
+            return redirect(fallback_url)
+        target_project["image"] = new_image
+
+    target_project["title"] = title
+    target_project["description"] = description
+    target_project["link"] = link
+    save_data(data)
+    flash("Project updated.", "success")
+    return redirect(fallback_url)
 
 
 @app.route("/admin/projects/<proj_id>/delete", methods=["POST"])
