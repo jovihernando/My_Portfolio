@@ -9,7 +9,11 @@
 <!-- Projects Manager -->
 <div class="box space-top">
   <h3>Add Project</h3>
-  <form method="POST" action="{{ url_for('add_project') }}">
+  <form
+    method="POST"
+    action="{{ url_for('add_project') }}"
+    enctype="multipart/form-data"
+  >
     <div class="two-col">
       <div class="form-group">
         <label for="projTitle">Project Title</label>
@@ -23,12 +27,23 @@
       </div>
     </div>
     <div class="form-group">
-      <label for="projImage">Image Path or Direct Image URL (optional)</label>
+      <label for="projImageFile">Upload Project Image (from device)</label>
+      <input
+        type="file"
+        id="projImageFile"
+        name="image_file"
+        accept=".png,.jpg,.jpeg,.webp,.gif,image/*"
+      />
+    </div>
+    <div class="form-group">
+      <label for="projImage"
+        >Or Existing Image Path / URL (optional fallback)</label
+      >
       <input
         type="text"
         id="projImage"
         name="image"
-        placeholder="images/cafe.png or https://raw.githubusercontent.com/.../img.png"
+        placeholder="images/cafe.png or https://..."
       />
     </div>
     <div class="form-group">

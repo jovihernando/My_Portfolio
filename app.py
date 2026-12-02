@@ -14,12 +14,15 @@ from flask import (
     url_for,
 )
 from werkzeug.security import check_password_hash, generate_password_hash
+from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "change-this-secret-in-production")
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_FILE = BASE_DIR / "portfolio_data.json"
+UPLOAD_DIR = BASE_DIR / "static" / "images" / "uploads"
+ALLOWED_IMAGE_EXTENSIONS = {"png", "jpg", "jpeg", "webp", "gif"}
 
 ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "admin01")
 ADMIN_PASSWORD_HASH = os.environ.get(
@@ -177,6 +180,25 @@ def is_safe_image_ref(ref):
     if cleaned.startswith("images/") and ".." not in cleaned:
         return True
     return is_safe_http_url(cleaned)
+
+
+def save_uploaded_project_image(file_storage):
+    if not file_storage or not file_storage.filename:
+        return "", None
+
+    original_name = secure_filename(file_storage.filename)
+    if "." not in original_name:
+        return "", "Uploaded image must have a valid file extension (png, jpg, jpeg, webp, gif)."
+
+    ext = original_name.rsplit(".", 1)[1].lower()
+    if ext not in ALLOWED_IMAGE_EXTENSIONS:
+        return "", "Unsupported image format. Use PNG, JPG, JPEG, WEBP, or GIF."
+
+    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+    unique_name = f"{os.urandom(4).hex()}_{original_name}"
+    destination = UPLOAD_DIR / unique_name
+    file_storage.save(destination)
+    return f"images/uploads/{unique_name}", None
 
 
 def admin_required(view_func):
@@ -368,7 +390,7 @@ def add_project():
     title = request.form.get("title", "").strip()
     description = request.form.get("description", "").strip()
     link = request.form.get("link", "").strip()
-    image = request.form.get("image", "").strip().replace("\\", "/")
+    image_ref = request.form.get("image", "").strip().replace("\\", "/")
 
     if not title or not description:
         flash("Project title and description are required.", "error")
@@ -378,9 +400,20 @@ def add_project():
         flash("Project link must start with http:// or https://.", "error")
         return redirect(url_for("admin_page"))
 
-    if image and not is_safe_image_ref(image):
-        flash("Image must be an http/https URL or images/<filename>.", "error")
-        return redirect(url_for("admin_page"))
+    uploaded_file = request.files.get("image_file")
+    if uploaded_file and uploaded_file.filename:
+        image, upload_error = save_uploaded_project_image(uploaded_file)
+        if upload_error:
+            flash(upload_error, "error")
+            return redirect(url_for("admin_page"))
+    else:
+        if image_ref and not is_safe_image_ref(image_ref):
+            flash(
+                "Image must be an uploaded file, an http/https URL, or images/<filename>.",
+                "error",
+            )
+            return redirect(url_for("admin_page"))
+        image = image_ref
 
     data = load_data()
     proj_id = f"proj-{len(data['projects']) + 1}-{os.urandom(3).hex()}"

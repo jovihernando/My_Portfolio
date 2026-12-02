@@ -22,7 +22,7 @@
     </a>
     {% elif proj.preview_modal %}
     <a
-      href="{{ url_for('static', filename=proj.image) }}"
+      href="{{ img_src if has_img else '#' }}"
       target="_blank"
       rel="noopener noreferrer"
       class="proj-link"
@@ -54,7 +54,7 @@
     {% elif proj.preview_modal %}
     <p class="proj-url-note">
       <a
-        href="{{ url_for('static', filename=proj.image) }}"
+        href="{{ img_src if has_img else '#' }}"
         target="_blank"
         rel="noopener noreferrer"
         class="proj-open-link"
