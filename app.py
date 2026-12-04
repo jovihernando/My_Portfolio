@@ -24,11 +24,8 @@ DATA_FILE = BASE_DIR / "portfolio_data.json"
 UPLOAD_DIR = BASE_DIR / "static" / "images" / "uploads"
 ALLOWED_IMAGE_EXTENSIONS = {"png", "jpg", "jpeg", "webp", "gif"}
 
-ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "admin01")
-ADMIN_PASSWORD_HASH = os.environ.get(
-    "ADMIN_PASSWORD_HASH",
-    generate_password_hash("hernando123"),
-)
+ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "")
+ADMIN_PASSWORD_HASH = os.environ.get("ADMIN_PASSWORD_HASH", "")
 
 DEFAULT_DATA = {
     "home": {
