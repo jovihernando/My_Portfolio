@@ -304,6 +304,13 @@ def admin_page():
     )
 
 
+@app.route("/admin/data.json")
+@admin_required
+def admin_export_json():
+    data = load_data()
+    return jsonify(data)
+
+
 @app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():
     if request.method == "POST":
