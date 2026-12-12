@@ -12,7 +12,7 @@
     >
       All
     </button>
-    {% for sec in project_sections %}
+    {% for sec in project_sections if sec != 'Other' %}
     <button
       type="button"
       class="secondary-btn section-filter-btn"
@@ -21,6 +21,13 @@
       {{ sec }}
     </button>
     {% endfor %}
+    <button
+      type="button"
+      class="secondary-btn section-filter-btn"
+      data-section="achievements"
+    >
+      Achievements
+    </button>
   </div>
 </div>
 
@@ -28,7 +35,7 @@
   {% for proj in projects %} {% set has_img = proj.image and proj.image.strip()
   %} {% set img_src = url_for('static', filename=proj.image) if has_img and
   proj.image.startswith('images/') else proj.image %} {% set proj_sec =
-  proj.section or 'Other' %}
+  proj.section or 'Website' %}
   <div class="box proj-item" data-section="{{ proj_sec }}">
     {% if has_img %}
     <button
@@ -47,11 +54,11 @@
     >
       <img src="{{ img_src }}" alt="{{ proj.title }}" />
     </button>
-    {% endif %}
-
+    {% endif %} {% if proj_sec != 'Other' %}
     <p class="proj-url-note" style="margin-bottom: 4px">
       <strong>{{ proj_sec }}</strong>
     </p>
+    {% endif %}
     <h3>{{ proj.title }}</h3>
     <p>{{ proj.description }}</p>
 
@@ -143,7 +150,7 @@
       <div class="form-group">
         <label for="editProjSection">Section / Category</label>
         <select id="editProjSection" name="section">
-          {% for sec in project_sections %}
+          {% for sec in project_sections if sec != 'Other' %}
           <option value="{{ sec }}">{{ sec }}</option>
           {% endfor %}
         </select>
@@ -183,20 +190,24 @@
 </div>
 {% endif %}
 
-<h2 class="cursive-heading center-text">My Achievements</h2>
-<div class="two-col">
-  {% for ach in achievements %}
-  <div class="box">
-    <h3>{{ ach.title }}</h3>
-    <p>{{ ach.description }}</p>
+<div id="achievementsSection">
+  <h2 class="cursive-heading center-text">My Achievements</h2>
+  <div class="two-col">
+    {% for ach in achievements %}
+    <div class="box">
+      <h3>{{ ach.title }}</h3>
+      <p>{{ ach.description }}</p>
+    </div>
+    {% endfor %}
   </div>
-  {% endfor %}
 </div>
 
 <script>
   (function () {
     const filterBtns = document.querySelectorAll(".section-filter-btn");
     const projCards = document.querySelectorAll("#projectsGrid .proj-item");
+    const projectsGrid = document.getElementById("projectsGrid");
+    const achievementsSection = document.getElementById("achievementsSection");
 
     filterBtns.forEach((btn) => {
       btn.addEventListener("click", function () {
@@ -208,6 +219,17 @@
         });
         btn.classList.remove("secondary-btn");
         btn.classList.add("main-btn", "active");
+
+        if (selected === "achievements") {
+          if (projectsGrid) projectsGrid.style.display = "none";
+          if (achievementsSection) achievementsSection.style.display = "";
+          return;
+        }
+
+        if (projectsGrid) projectsGrid.style.display = "";
+        if (achievementsSection) {
+          achievementsSection.style.display = selected === "all" ? "" : "none";
+        }
 
         projCards.forEach((card) => {
           const cardSec = card.getAttribute("data-section");
@@ -272,8 +294,8 @@
         editForm.action = `/admin/projects/${encodeURIComponent(projId)}/edit`;
         editTitleInput.value = btn.getAttribute("data-proj-title") || "";
         if (editSectionInput) {
-          editSectionInput.value =
-            btn.getAttribute("data-proj-section") || "Other";
+          const secVal = btn.getAttribute("data-proj-section") || "Website";
+          editSectionInput.value = secVal === "Other" ? "Website" : secVal;
         }
         editLinkInput.value = btn.getAttribute("data-proj-link") || "";
         editDescInput.value = btn.getAttribute("data-proj-desc") || "";

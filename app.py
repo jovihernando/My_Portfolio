@@ -19,6 +19,7 @@ from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "change-this-secret-in-production")
+app.config["SESSION_PERMANENT"] = False
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_FILE = BASE_DIR / "portfolio_data.json"

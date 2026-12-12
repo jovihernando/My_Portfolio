@@ -69,6 +69,78 @@
       "link": "",
       "image": "images/logo.png",
       "preview_modal": "logoModal"
+    },
+    {
+      "id": "proj-4-8f57e1",
+      "title": "Brew & Crumbs Logo",
+      "section": "Photoshop Design",
+      "description": "A custom coffee-themed visual brand emblem designed using Adobe Photoshop.",
+      "link": "",
+      "image": "images/uploads/61ce1803_COFEE_SHOP_LOGO_2.png",
+      "preview_modal": ""
+    },
+    {
+      "id": "proj-5-9cff59",
+      "title": "Flip Matrix Logo",
+      "section": "Photoshop Design",
+      "description": "A custom business brand logo designed using Adobe Photoshop.",
+      "link": "",
+      "image": "images/uploads/e64b8ad5_FLIP_MATRIX_LOGO.png",
+      "preview_modal": ""
+    },
+    {
+      "id": "proj-6-4fe006",
+      "title": "Ortelanu Evaturo Leather Goods",
+      "section": "Photoshop Design",
+      "description": "A custom Leather Products business brand logo designed using Adobe Photoshop.",
+      "link": "",
+      "image": "images/uploads/7ae2f9e5_LEATHER_PRODUCT_LOGO.png",
+      "preview_modal": ""
+    },
+    {
+      "id": "proj-7-cd1b29",
+      "title": "Ortelanu Evaturo Poster",
+      "section": "Photoshop Design",
+      "description": "A custom poster design of the business designed using Adobe Photoshop.",
+      "link": "",
+      "image": "images/uploads/e77a7d3a_ORTELANU_POSTER.png",
+      "preview_modal": ""
+    },
+    {
+      "id": "proj-8-7b79a0",
+      "title": "Lumiere & Co. Logo",
+      "section": "Photoshop Design",
+      "description": "A custom Cap business brand logo designed using Adobe Photoshop.",
+      "link": "",
+      "image": "images/uploads/c482f1be_LUMIERE_LOGO.png",
+      "preview_modal": ""
+    },
+    {
+      "id": "proj-9-7b10ab",
+      "title": "Lumiere & Co. Poster 1",
+      "section": "Photoshop Design",
+      "description": "A custom Cap business Poster designed using Adobe Photoshop.",
+      "link": "",
+      "image": "images/uploads/8864fba1_LUMIERE_COMPOSITE.png",
+      "preview_modal": ""
+    },
+    {
+      "id": "proj-10-20b879",
+      "title": "Lumiere & Co. Poster 2",
+      "section": "Photoshop Design",
+      "description": "A custom Cap business Poster designed using Adobe Photoshop.",
+      "link": "",
+      "image": "images/uploads/b24d85aa_LUMIERE_POSTER.png",
+      "preview_modal": ""
+    },
+    {
+      "id": "proj-11-9b3d95",
+      "title": "Rizal Academic Poster",
+      "section": "Photoshop Design",
+      "description": "A custom Rizal's poster designed using Adobe Photoshop.",
+      "link": "",
+      "image": "images/uploads/db18b603_RIZAL_POSTER.png",
+      "preview_modal": ""
     }
   ],
   "achievements": [
