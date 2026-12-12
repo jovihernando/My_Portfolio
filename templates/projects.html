@@ -1,13 +1,35 @@
 {% extends "base.html" %} {% block content %}
 <div class="projects-header">
   <h2 class="cursive-heading">My Projects</h2>
+  <div
+    id="sectionFilterBar"
+    style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center"
+  >
+    <button
+      type="button"
+      class="main-btn section-filter-btn active"
+      data-section="all"
+    >
+      All
+    </button>
+    {% for sec in project_sections %}
+    <button
+      type="button"
+      class="secondary-btn section-filter-btn"
+      data-section="{{ sec }}"
+    >
+      {{ sec }}
+    </button>
+    {% endfor %}
+  </div>
 </div>
 
 <div class="three-col" id="projectsGrid">
   {% for proj in projects %} {% set has_img = proj.image and proj.image.strip()
   %} {% set img_src = url_for('static', filename=proj.image) if has_img and
-  proj.image.startswith('images/') else proj.image %}
-  <div class="box proj-item">
+  proj.image.startswith('images/') else proj.image %} {% set proj_sec =
+  proj.section or 'Other' %}
+  <div class="box proj-item" data-section="{{ proj_sec }}">
     {% if has_img %}
     <button
       type="button"
@@ -27,6 +49,9 @@
     </button>
     {% endif %}
 
+    <p class="proj-url-note" style="margin-bottom: 4px">
+      <strong>{{ proj_sec }}</strong>
+    </p>
     <h3>{{ proj.title }}</h3>
     <p>{{ proj.description }}</p>
 
@@ -47,6 +72,7 @@
         class="secondary-btn open-edit-proj-btn"
         data-proj-id="{{ proj.id }}"
         data-proj-title="{{ proj.title }}"
+        data-proj-section="{{ proj_sec }}"
         data-proj-desc="{{ proj.description }}"
         data-proj-link="{{ proj.link or '' }}"
       >
@@ -115,6 +141,14 @@
         <input type="text" id="editProjTitle" name="title" required />
       </div>
       <div class="form-group">
+        <label for="editProjSection">Section / Category</label>
+        <select id="editProjSection" name="section">
+          {% for sec in project_sections %}
+          <option value="{{ sec }}">{{ sec }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
         <label for="editProjLink"
           >Project / Live Link (optional, https://...)</label
         >
@@ -161,6 +195,31 @@
 
 <script>
   (function () {
+    const filterBtns = document.querySelectorAll(".section-filter-btn");
+    const projCards = document.querySelectorAll("#projectsGrid .proj-item");
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", function () {
+        const selected = btn.getAttribute("data-section");
+
+        filterBtns.forEach((b) => {
+          b.classList.remove("main-btn", "active");
+          b.classList.add("secondary-btn");
+        });
+        btn.classList.remove("secondary-btn");
+        btn.classList.add("main-btn", "active");
+
+        projCards.forEach((card) => {
+          const cardSec = card.getAttribute("data-section");
+          if (selected === "all" || cardSec === selected) {
+            card.style.display = "";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+    });
+
     const imgTriggers = document.querySelectorAll("[data-image-preview]");
     const imgModal = document.getElementById("projectImageModal");
     const imgModalTitle = document.getElementById("projectImageModalTitle");
@@ -202,6 +261,7 @@
     const editForm = document.getElementById("editProjectForm");
     const closeEditModalBtn = document.getElementById("closeEditProjectModal");
     const editTitleInput = document.getElementById("editProjTitle");
+    const editSectionInput = document.getElementById("editProjSection");
     const editLinkInput = document.getElementById("editProjLink");
     const editDescInput = document.getElementById("editProjDesc");
     const editFileInput = document.getElementById("editProjImageFile");
@@ -211,6 +271,10 @@
         const projId = btn.getAttribute("data-proj-id");
         editForm.action = `/admin/projects/${encodeURIComponent(projId)}/edit`;
         editTitleInput.value = btn.getAttribute("data-proj-title") || "";
+        if (editSectionInput) {
+          editSectionInput.value =
+            btn.getAttribute("data-proj-section") || "Other";
+        }
         editLinkInput.value = btn.getAttribute("data-proj-link") || "";
         editDescInput.value = btn.getAttribute("data-proj-desc") || "";
         if (editFileInput) {

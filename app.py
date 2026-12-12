@@ -7,13 +7,14 @@ from urllib.parse import urlparse
 from flask import (
     Flask,
     flash,
+    jsonify,
     redirect,
     render_template,
     request,
     session,
     url_for,
 )
-from werkzeug.security import check_password_hash, generate_password_hash
+from werkzeug.security import check_password_hash
 from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
@@ -23,6 +24,7 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_FILE = BASE_DIR / "portfolio_data.json"
 UPLOAD_DIR = BASE_DIR / "static" / "images" / "uploads"
 ALLOWED_IMAGE_EXTENSIONS = {"png", "jpg", "jpeg", "webp", "gif"}
+PROJECT_SECTIONS = ["Photoshop Design", "Website", "Other"]
 
 ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "")
 ADMIN_PASSWORD_HASH = os.environ.get("ADMIN_PASSWORD_HASH", "")
@@ -86,6 +88,7 @@ DEFAULT_DATA = {
         {
             "id": "inventory-db",
             "title": "Business Inventory Database Website",
+            "section": "Website",
             "description": "A full-stack stock management web app built with PHP, MySQL, XAMPP, and VS Code.",
             "link": "",
             "image": "images/inventory.png",
@@ -94,6 +97,7 @@ DEFAULT_DATA = {
         {
             "id": "cafe-site",
             "title": "Business Website",
+            "section": "Website",
             "description": "A responsive cafe landing page designed using HTML, CSS, and VS Code.",
             "link": "https://jovihernando.github.io/ITC_Website/",
             "image": "images/cafe.png",
@@ -102,6 +106,7 @@ DEFAULT_DATA = {
         {
             "id": "daily-brew-logo",
             "title": "Website’s Logo",
+            "section": "Photoshop Design",
             "description": "A custom coffee-themed visual brand emblem designed using Adobe Photoshop.",
             "link": "",
             "image": "images/logo.png",
@@ -133,6 +138,14 @@ def _deep_copy_defaults():
     return json.loads(json.dumps(DEFAULT_DATA))
 
 
+def normalize_section(raw_section):
+    cleaned = (raw_section or "").strip()
+    for sec in PROJECT_SECTIONS:
+        if cleaned.lower() == sec.lower():
+            return sec
+    return cleaned or "Other"
+
+
 def load_data():
     if not DATA_FILE.exists():
         fresh = _deep_copy_defaults()
@@ -149,6 +162,11 @@ def load_data():
         elif isinstance(values, dict) and isinstance(data[section], dict):
             for k, v in values.items():
                 data[section].setdefault(k, v)
+
+    for proj in data.get("projects", []):
+        if isinstance(proj, dict):
+            proj["section"] = normalize_section(proj.get("section"))
+
     return data
 
 
@@ -202,7 +220,10 @@ def admin_required(view_func):
 
 @app.context_processor
 def inject_globals():
-    return {"is_admin": bool(session.get("is_admin"))}
+    return {
+        "is_admin": bool(session.get("is_admin")),
+        "project_sections": PROJECT_SECTIONS,
+    }
 
 
 @app.route("/")
@@ -226,10 +247,17 @@ def skills():
 @app.route("/projects")
 def projects():
     data = load_data()
+    active_sections = list(PROJECT_SECTIONS)
+    for proj in data["projects"]:
+        sec = normalize_section(proj.get("section"))
+        if sec not in active_sections:
+            active_sections.append(sec)
+
     return render_template(
         "projects.html",
         page="projects",
         projects=data["projects"],
+        project_sections=active_sections,
         achievements=data["achievements"],
     )
 
@@ -270,6 +298,7 @@ def admin_page():
         about_info=data["about"],
         skills_info=data["skills"],
         projects=data["projects"],
+        project_sections=PROJECT_SECTIONS,
         achievements=data["achievements"],
         contact_info=data["contact"],
     )
@@ -376,6 +405,7 @@ def update_contact():
 @admin_required
 def add_project():
     title = request.form.get("title", "").strip()
+    section = normalize_section(request.form.get("section"))
     description = request.form.get("description", "").strip()
     link = request.form.get("link", "").strip()
 
@@ -399,6 +429,7 @@ def add_project():
         {
             "id": proj_id,
             "title": title,
+            "section": section,
             "description": description,
             "link": link,
             "image": image,
@@ -414,6 +445,7 @@ def add_project():
 @admin_required
 def edit_project(proj_id):
     title = request.form.get("title", "").strip()
+    section = normalize_section(request.form.get("section"))
     description = request.form.get("description", "").strip()
     link = request.form.get("link", "").strip()
     redirect_target = request.form.get("next", "projects")
@@ -445,11 +477,35 @@ def edit_project(proj_id):
         target_project["image"] = new_image
 
     target_project["title"] = title
+    target_project["section"] = section
     target_project["description"] = description
     target_project["link"] = link
     save_data(data)
     flash("Project updated.", "success")
     return redirect(fallback_url)
+
+
+@app.route("/admin/projects/reorder", methods=["POST"])
+@admin_required
+def reorder_projects():
+    payload = request.get_json(silent=True) or {}
+    ordered_ids = payload.get("order")
+    if not isinstance(ordered_ids, list):
+        return jsonify({"ok": False, "error": "Invalid order payload."}), 400
+
+    data = load_data()
+    projects = data.get("projects", [])
+    by_id = {str(p.get("id")): p for p in projects}
+
+    reordered = [by_id[str(pid)] for pid in ordered_ids if str(pid) in by_id]
+    seen_ids = {str(p.get("id")) for p in reordered}
+    for p in projects:
+        if str(p.get("id")) not in seen_ids:
+            reordered.append(p)
+
+    data["projects"] = reordered
+    save_data(data)
+    return jsonify({"ok": True, "order": [p.get("id") for p in reordered]})
 
 
 @app.route("/admin/projects/<proj_id>/delete", methods=["POST"])

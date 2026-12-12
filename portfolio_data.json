@@ -13,10 +13,7 @@
       "Fitness & Athletics: Dedicated to structured strength training and competitive sports.",
       "Career Path: Aiming to excel as a well-rounded IT professional\u2014combining back-end logic, database structures, and intuitive front-end design to build efficient, real-world tech solutions."
     ],
-    "college": [
-      "FEU Cavite - 2025 - Onwards",
-      "CvSU - 2024-2025"
-    ],
+    "college": ["FEU Cavite - 2025 - Onwards", "CvSU - 2024-2025"],
     "high_school": [
       "SASM - 2022-2024 SHS (STEM Strand)",
       "MNM - 2018-2022 JHS"
@@ -49,6 +46,7 @@
     {
       "id": "inventory-db",
       "title": "Business Inventory Database Website",
+      "section": "Website",
       "description": "A full-stack stock management web app built with PHP, MySQL, XAMPP, and VS Code.",
       "link": "",
       "image": "images/inventory.png",
@@ -57,6 +55,7 @@
     {
       "id": "cafe-site",
       "title": "Business Website",
+      "section": "Website",
       "description": "A responsive cafe landing page designed using HTML, CSS, and VS Code.",
       "link": "https://jovihernando.github.io/ITC_Website/",
       "image": "images/cafe.png",
@@ -65,6 +64,7 @@
     {
       "id": "daily-brew-logo",
       "title": "Website\u2019s Logo",
+      "section": "Photoshop Design",
       "description": "A custom coffee-themed visual brand emblem designed using Adobe Photoshop.",
       "link": "",
       "image": "images/logo.png",

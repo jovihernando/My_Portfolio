@@ -299,6 +299,11 @@ body {
   margin-bottom: 10px;
 }
 
+.section-filter-btn {
+  padding: 9px 20px;
+  font-size: 12px;
+}
+
 .proj-link {
   color: #17243b;
   text-decoration: none;
@@ -395,6 +400,7 @@ body {
 }
 
 .form-group input,
+.form-group select,
 .form-group textarea {
   width: 100%;
   padding: 10px 14px;
@@ -403,9 +409,11 @@ body {
   font-family: "Poppins", sans-serif;
   font-size: 14px;
   color: #17243b;
+  background-color: #ffffff;
 }
 
 .form-group input:focus,
+.form-group select:focus,
 .form-group textarea:focus {
   outline: none;
   border-color: #0b8c7b;
@@ -521,8 +529,15 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding: 10px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
   border-bottom: 1px solid #f1f5f9;
+  background-color: #ffffff;
+}
+
+.sortable-proj-item.drag-over {
+  border-top: 2px solid #0b8c7b;
+  background-color: #f0fdf4;
 }
 
 .flash-msg {

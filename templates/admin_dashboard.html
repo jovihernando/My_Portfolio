@@ -20,20 +20,30 @@
         <input type="text" id="projTitle" name="title" required />
       </div>
       <div class="form-group">
+        <label for="projSection">Section / Category</label>
+        <select id="projSection" name="section">
+          {% for sec in project_sections %}
+          <option value="{{ sec }}">{{ sec }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="form-group">
         <label for="projLink"
           >Project / Live Link (optional, https://...)</label
         >
         <input type="url" id="projLink" name="link" placeholder="https://..." />
       </div>
-    </div>
-    <div class="form-group">
-      <label for="projImageFile">Upload Project Image</label>
-      <input
-        type="file"
-        id="projImageFile"
-        name="image_file"
-        accept=".png,.jpg,.jpeg,.webp,.gif,image/*"
-      />
+      <div class="form-group">
+        <label for="projImageFile">Upload Project Image</label>
+        <input
+          type="file"
+          id="projImageFile"
+          name="image_file"
+          accept=".png,.jpg,.jpeg,.webp,.gif,image/*"
+        />
+      </div>
     </div>
     <div class="form-group">
       <label for="projDesc">Description</label>
@@ -43,21 +53,68 @@
   </form>
 
   <hr class="admin-divider" />
-  <h3>Current Projects</h3>
-  {% for proj in projects %}
-  <div class="admin-list-row">
+  <div
+    style="
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    "
+  >
     <div>
-      <strong>{{ proj.title }}</strong> &mdash;
-      <span>{{ proj.description }}</span>
+      <h3 style="margin-bottom: 4px">Current Projects (Drag to Rearrange)</h3>
+      <small id="reorderStatus"
+        >Drag items up or down to adjust order automatically.</small
+      >
     </div>
-    <form
-      method="POST"
-      action="{{ url_for('delete_project', proj_id=proj.id) }}"
-    >
-      <button type="submit" class="delete-proj-btn">Delete</button>
-    </form>
+    <button type="button" class="secondary-btn" id="saveOrderBtn">
+      Save Order
+    </button>
   </div>
-  {% endfor %}
+
+  <div id="sortableProjectsList" class="space-top">
+    {% for proj in projects %}
+    <div
+      class="admin-list-row sortable-proj-item"
+      draggable="true"
+      data-proj-id="{{ proj.id }}"
+      style="
+        cursor: grab;
+        transition:
+          transform 0.15s ease,
+          opacity 0.15s ease;
+      "
+    >
+      <div style="display: flex; align-items: flex-start; gap: 10px">
+        <span
+          class="drag-handle"
+          title="Drag to reorder"
+          aria-hidden="true"
+          style="
+            user-select: none;
+            font-weight: bold;
+            opacity: 0.75;
+            padding-top: 2px;
+          "
+          >&#8942;&#8942;</span
+        >
+        <div>
+          <strong>{{ proj.title }}</strong>
+          <span> &mdash; {{ proj.section or 'Other' }}</span>
+          <br />
+          <span>{{ proj.description }}</span>
+        </div>
+      </div>
+      <form
+        method="POST"
+        action="{{ url_for('delete_project', proj_id=proj.id) }}"
+      >
+        <button type="submit" class="delete-proj-btn">Delete</button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
 </div>
 
 <!-- Achievements Manager -->
@@ -266,4 +323,96 @@
     </form>
   </div>
 </div>
+
+<script>
+  (function () {
+    const list = document.getElementById("sortableProjectsList");
+    const statusEl = document.getElementById("reorderStatus");
+    const saveOrderBtn = document.getElementById("saveOrderBtn");
+    if (!list) return;
+
+    let draggedItem = null;
+
+    function getCurrentOrder() {
+      return Array.from(list.querySelectorAll(".sortable-proj-item")).map(
+        (el) => el.getAttribute("data-proj-id"),
+      );
+    }
+
+    function getDragAfterElement(container, y) {
+      const items = Array.from(
+        container.querySelectorAll(".sortable-proj-item:not(.dragging)"),
+      );
+      let closest = { offset: Number.NEGATIVE_INFINITY, element: null };
+
+      items.forEach((child) => {
+        const box = child.getBoundingClientRect();
+        const offset = y - box.top - box.height / 2;
+        if (offset < 0 && offset > closest.offset) {
+          closest = { offset, element: child };
+        }
+      });
+
+      return closest.element;
+    }
+
+    async function persistOrder() {
+      const order = getCurrentOrder();
+      if (!order.length) return;
+      if (statusEl) statusEl.textContent = "Saving new project order...";
+
+      try {
+        const res = await fetch("{{ url_for('reorder_projects') }}", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ order }),
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          if (statusEl)
+            statusEl.textContent = "Order saved to portfolio_data.json.";
+        } else {
+          if (statusEl)
+            statusEl.textContent =
+              data.error || "Failed to save project order.";
+        }
+      } catch (err) {
+        if (statusEl)
+          statusEl.textContent = "Network error while saving project order.";
+      }
+    }
+
+    list.querySelectorAll(".sortable-proj-item").forEach((item) => {
+      item.addEventListener("dragstart", function () {
+        draggedItem = item;
+        item.classList.add("dragging");
+        item.style.opacity = "0.55";
+        item.style.cursor = "grabbing";
+      });
+
+      item.addEventListener("dragend", function () {
+        item.classList.remove("dragging");
+        item.style.opacity = "1";
+        item.style.cursor = "grab";
+        draggedItem = null;
+        persistOrder();
+      });
+    });
+
+    list.addEventListener("dragover", function (e) {
+      e.preventDefault();
+      if (!draggedItem) return;
+      const afterElement = getDragAfterElement(list, e.clientY);
+      if (afterElement == null) {
+        list.appendChild(draggedItem);
+      } else if (afterElement !== draggedItem) {
+        list.insertBefore(draggedItem, afterElement);
+      }
+    });
+
+    if (saveOrderBtn) {
+      saveOrderBtn.addEventListener("click", persistOrder);
+    }
+  })();
+</script>
 {% endblock %}
